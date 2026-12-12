@@ -1,0 +1,97 @@
+<!-- Left Sidebar -->
+
+<aside id="leftsidebar" class="sidebar">
+
+    <!-- User Info -->
+    <div class="user-info">
+        <div class="admin-image"> <img *ngIf="user" src="{{user.ImagePath=='' ? 'assets/images/random-avatar3.jpg' : user.ImagePath}}" alt=""> </div>
+        <div class="admin-action-info"> <span>Welcome</span>
+            <h3 *ngIf="user">{{user.Type}} {{user.FirstName}}</h3>
+            <ul>
+                <li style="display:none"><a data-placement="bottom" title="Go to Inbox" href="mail-inbox.html"><i class="zmdi zmdi-email"></i></a></li>
+                <li><a data-placement="bottom" title="Go to Profile" [routerLink]="['user/profile']"><i class="zmdi zmdi-account"></i></a></li>
+                <li style="display:none"><a href="javascript:void(0);" class="js-right-sidebar" data-close="true"><i class="zmdi zmdi-settings"></i></a></li>
+                <li><a data-placement="bottom" title="Sign Out" style="cursor: pointer" (click)="logout()"><i class="zmdi zmdi-sign-in zmdi-hc-rotate-180"></i></a></li>
+            </ul>
+        </div>
+        <div class="quick-stats">
+            <h5 style="display:none">Today Report</h5>
+            <ul style="display:none">
+                <li><span>16<i>Patient</i></span></li>
+                <li><span>20<i>Panding</i></span></li>
+                <li><span>04<i>Visit</i></span></li>
+            </ul>
+        </div>
+    </div>
+    <!-- #User Info -->
+    <!-- Menu -->
+    <div class="menu">
+        <ul class="list">
+            <li class="header">MAIN NAVIGATION</li>
+            <li class="active open"><a [routerLink]="['dashboard']" ><i class="zmdi zmdi-home"></i><span>Dashboard</span></a></li>
+            <li><a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-calendar-check"></i><span>Appointment</span> </a>
+                <ul class="ml-menu">
+                    <li><a [routerLink]="['appointment/addschedule']">Doctor Schedule</a></li>
+                    <li><a [routerLink]="['appointment/addappointment']">Book Appointment</a></li>
+                    <li><a [routerLink]="['appointment/viewappointment']">View Appointment</a></li>
+                </ul>
+            </li>
+            <li><a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-account-add"></i><span>Doctors</span> </a>
+                <ul class="ml-menu">
+                    <li><a [routerLink]="['user/viewuser']">All Doctors/Users</a></li>
+                    <li><a [routerLink]="['user/createuser']">Add Doctor/Users</a></li>
+                    <li><a [routerLink]="['user/userdetail']">Doctor/Users Profile</a></li>
+                    <li><a [routerLink]="['user/reviews']">Reviews</a></li>
+                </ul>
+            </li>
+            <li *ngIf="this.user"><a [routerLink]="['user/profile',this.user.UserId]"><i class="zmdi zmdi-account-add"></i><span>My Profile</span> </a>
+
+            </li>
+            <li><a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-account-o"></i><span>Patients</span> </a>
+                <ul class="ml-menu">
+                    <li><a [routerLink]="['patient/viewpatient']">All Patients</a></li>
+                    <li><a [routerLink]="['patient/createpatient']">Add Patient</a></li>
+                    <li><a [routerLink]="['patient/patientprofile']"> Patient Profile</a></li>
+
+                </ul>
+            </li>
+
+
+            <li > 
+                <a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-swap-alt"></i><span>Master</span> </a>
+                <ul class="ml-menu">
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/complaint']">Complaint</a> </li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/diagnose']">Diagnose</a></li>
+                    <li><a [routerLink]="['master/investigation']">Investigation</a></li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/note']">Note</a></li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/observation']">Observation</a></li>
+                    <li><a [routerLink]="['master/procedure']">Procedure</a> </li>
+                    <li><a [routerLink]="['master/drug']">Drug</a> </li>
+                    <li><a [routerLink]="['master/service']">Service</a> </li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/history']">Medical History</a></li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/specialize']">Specialize</a></li>
+                    <li><a [routerLink]="['master/timeslot']">TimeSlot</a></li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/role']">Role</a></li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/organization']">Organization</a> </li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/clinic']">Clinic</a></li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/module']">Module</a></li>
+                    <li [ngStyle]="user && user.UserRoleId<3 ?{'display' : 'block'} : {'display' : 'none'}"><a [routerLink]="['master/action']">Action</a></li>
+                </ul>
+            </li>
+
+            <li style="display:none"><a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-file-text"></i><span>Reports</span></a>
+                <ul class="ml-menu">
+                    <li> <a [routerLink]="['report/allpatient']">All Patient</a> </li>
+                    <li> <a [routerLink]="['report/history']">Medical History</a></li>
+                    <li> <a [routerLink]="['report/appointments']">Appointments</a> </li>
+
+                </ul>
+
+            </li>
+
+
+        </ul>
+    </div>
+    <!-- #Menu -->
+</aside>
+<!-- #END# Left Sidebar -->

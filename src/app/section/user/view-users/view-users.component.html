@@ -1,0 +1,56 @@
+<div class="container-fluid">
+        <div class="block-header">
+            <h2 style="width : 75%;display : inline-block">All Doctors/Users</h2>
+             
+            <div class="text-center" style="width : 20%;display : inline-block">
+                                <app-loader-data [loading]="loading"></app-loader-data>     
+                        </div>
+        </div>
+        <div class="row clearfix" style="min-height : 500px">
+               
+            <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12" *ngFor="let usr of Users;">
+                <div class="card card_doc">
+                    <div class="body">
+                        <div class="member-card verified">
+                            <ul class="header-dropdown">
+                              <li class="dropdown"> <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true"><i class="zmdi zmdi-more-vert"></i></a>
+                                <ul class="dropdown-menu pull-right">
+                                  <li><a [routerLink] = "['../../user/userupdate',usr.UserId]" class=" waves-effect waves-block">Edit</a></li>
+                                  <li *ngIf="user !== null && user.UserRoleId <2"><a (click) = "deleteUser(usr)" class=" waves-effect waves-block" style="cursor:pointer">Delete</a></li>
+                                  <li><a [routerLink] = "['../../appointment/addschedule', usr.UserId]" class=" waves-effect waves-block">Add Schedule</a></li>
+                                  <li style="display:none"><a  class=" waves-effect waves-block" (click) = "bookAppointment(usr)">Book Appointment</a></li>
+                                  <li><a  [routerLink] = "['../../appointment/viewappointment', usr.UserId]">View Appointment</a></li>
+                                  <li><a [routerLink] = "['../../user/userdetail', usr.UserId]" class=" waves-effect waves-block">Profile</a></li>
+                                </ul>
+                              </li>
+                            </ul>
+                            <div class="thumb-xl member-thumb">
+                                <img style="width:130px; height:130px" src="{{usr.ImagePath=='' ? usr.Gender=='F' ?'assets/images/female.gif' :'assets/images/male.gif' : usr.ImagePath}}" class="img-circle" alt="profile-image">
+                                <i class="zmdi zmdi-info" title="verified user"></i>
+                            </div>
+
+                            <div class="">
+                                <h4 class="m-b-5"><span   [ngStyle]="{'background-color':usr.ColorCode}">&nbsp;&nbsp;</span> &nbsp;{{usr.Type}} {{usr.FirstName}}</h4>
+                                <p  class="text-muted" style="display:none">{{usr.UserName}}</p>
+                                <p class="text-muted">{{usr.SpecializationText}}<span> <a href="#" class="text-pink" style="display:none">websitename.com</a> </span></p>
+                            </div>
+
+                            <p class="text-muted">{{usr.UserAddress}}</p>                           
+                            <a [routerLink] = "['../../user/userdetail',usr.UserId]"  class="btn btn-raised btn-sm">View Profile</a>
+                            <ul class="social-links list-inline m-t-10" style="display:none">
+                                <li><a title="facebook" href="#"><i class="zmdi zmdi-facebook"></i></a></li>
+                                <li><a title="twitter" href="#" ><i class="zmdi zmdi-twitter"></i></a></li>
+                                <li><a title="instagram" href="3" ><i class="zmdi zmdi-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>    
+                         
+        </div>
+        <div class="row clearfix">
+            <div class="col-xs-12 text-center">
+                <a [routerLink] = "['../../user/createuser']" class="btn btn-raised g-bg-cyan">Add Doctor</a>
+            </div>
+        </div>
+    </div>

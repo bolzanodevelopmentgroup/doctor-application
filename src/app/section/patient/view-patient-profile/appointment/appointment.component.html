@@ -1,0 +1,17 @@
+<div class="timeline-body" style="min-height : 400px">
+    <div class="timeline m-border" *ngIf="appointmentList.length>0">
+        <div class="timeline-item" [ngClass]="[item.AppointmentIsCancelled ? 'border-danger' : 'border-info']" *ngFor="let item of appointmentList">
+            <div class="item-content ">
+                <div class="text-small cols-md-12">Appointment Date : {{item.AppointmentDay}}   {{item.AppointmentTime}} <i style="float : right; margin-right :50px; cursor:pointer" *ngIf="!item.AppointmentIsCancelled && !item.isLoading" class="zmdi zmdi-close" (click) ="cancelAppointment(item)" alt="Cancel Appointment" ></i><i style="float : right; margin-right :50px;" *ngIf="item.isLoading===true" class="zmdi zmdi-rotate-right zmdi-hc-spin"></i></div>
+                <p>Doctor : {{item.AppointmentDoctorName}}</p>
+                <p>Status : {{item.AppointmentIsCancelled ? 'Canceled' : 'Booked'}}</p>
+            </div>
+        </div>
+        
+    </div>
+    <div class="timeline m-border" *ngIf="appointmentList.length===0">
+        <div   style="margin : 200px 0 0 30%">
+            <h3>Appointments not found</h3>
+      </div>
+    </div>
+</div>

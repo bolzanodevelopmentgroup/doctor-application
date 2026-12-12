@@ -1,0 +1,243 @@
+<div class="row clearfix" style="margin-top: -30px;">
+    <div class="col-md-12">
+        <div class="body">
+            <div class="row clearfix">
+                <!-- left side header-->
+                <div class="col-md-4" style="padding : 5px 0 5px 0">
+                    <select class="form-control" name="cl" id="cl" [(ngModel)]="appdata">
+                              <option value="null">--Select Appointment--</option>
+                              <option *ngFor="let cl of appointments" value="{{cl.AppointmentId}}">{{cl.AppointmentDay}} {{cl.AppointmentTime}}</option>
+                          </select>
+                </div>
+                <div class="col-md-2 bg-white text-right">
+                    <button style="margin-top: 8px;" *ngIf="!isAdd && !isEdit" type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" (click)="isAdd = true;setClinicalData()"> <i class="zmdi zmdi-plus"></i> Add</button>
+                    <div *ngIf="isAdd" type="button" style="height : 52px" data-toggle="modal">&nbsp;</div>
+                </div>
+                <div class="col-md-6 " style="padding : 29px 0 5px 0">
+                    <app-loader-data [loading]="Aloading"></app-loader-data>
+                    <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                    <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                </div>
+
+            </div>
+            <div class="row clearfix">
+                <div *ngIf="isAdd || isEdit" class="col-md-6">
+                    <form (submit)="saveClinicalNotes()">
+                        <div class="row clearfix">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-raised g-bg-cyan">Submit</button>
+                                <button type="button" class="btn btn-raised" (click)="isAdd = false; cancelOperation()">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="row clearfix">
+                            <div class="col-md-12">
+                                <h5>Complaint</h5>
+                                <div class="form-group" style="margin-top : 0" *ngFor="let item of complaints; let i = index;">
+                                    <div class="col-sm-10 col-xs-10">
+                                        <textarea id="txtComplaint{{i}}" [(ngModel)]="item.text" name="txtComplaint{{i}}" class="form-control" maxlength="100" placeholder="Complaint"></textarea>
+
+                                    </div>
+                                    <div class="col-sm-2 col-xs-2" style="padding-top: 8px;"> <i style="cursor:pointer" class="zmdi zmdi-plus" (click)="addComplaints()"></i><i *ngIf="i !== 0" class="zmdi zmdi-close" style="margin-left:5px; cursor:pointer" (click)="removeComplaints(i)"></i></div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+
+                            <div class="col-md-12">
+                                <h5>investigation</h5>
+                                <div class="form-group" style="margin-top : 0" *ngFor="let item of investigations; let i = index;">
+                                    <div class="col-sm-10 col-xs-10">
+                                        <textarea id="txtInvestigation{{i}}" [(ngModel)]="item.text" name="txtInvestigation{{i}}" class="form-control" maxlength="100" placeholder="Investigation"></textarea>
+
+
+                                    </div>
+                                    <div class="col-sm-2 col-xs-2" style="padding-top: 8px;">
+                                        <i class="zmdi zmdi-plus" (click)="addInvestigation()"></i><i *ngIf="i !== 0" class="zmdi zmdi-close" (click)="removeInvestigation()"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-md-12">
+                                <h5>Observation</h5>
+                                <div class="form-group"  *ngFor="let item of observations; let i = index;">
+                                    <div class="col-sm-10 col-xs-10">
+                                        <textarea id="txtObservation{{i}}" [(ngModel)]="item.text" name="txtObservation{{i}}" class="form-control" maxlength="100" placeholder="Observation"></textarea>
+                                    </div>
+                                    <div class="col-sm-2 col-xs-2" >
+                                        <i class="zmdi zmdi-plus" (click)="addObservation()"></i><i *ngIf="i !== 0" class="zmdi zmdi-close" (click)="removeObservation()"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-md-12">
+                                <h5>Diagnose</h5>
+                                <div class="form-group" *ngFor="let item of diagnoses; let i = index; ">
+                                    <div class="col-sm-10 col-xs-10">
+                                        <textarea id="txtDiagnose{{i}}" [(ngModel)]="item.text" name="txtDiagnose{{i}}" class="form-control" maxlength="100" placeholder="Diagnose"></textarea>
+                                    </div>
+                                    <div class="col-sm-2 col-xs-2">
+                                        <i class="zmdi zmdi-plus" (click)="addDiagnose()"></i><i *ngIf="i !== 0" class="zmdi zmdi-close" (click)="removeDiagnose(i)"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-md-12">
+                                <h5>Note</h5>
+                                <div class="form-group" *ngFor="let item of notes; let i = index; ">
+                                    <div class="col-sm-10 col-xs-10">
+                                        <textarea id="txtNotes{{i}}" [(ngModel)]="item.text" name="txtNotes{{i}}" class="form-control" maxlength="100" placeholder="Note"></textarea>
+                                    </div>
+                                    <div class="col-sm-2 col-xs-2" >
+                                        <i class="zmdi zmdi-plus" (click)="addNotes()"></i><i *ngIf="i !== 0" class="zmdi zmdi-close" (click)="removeNotes()"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-md-12">
+                                <h5>Drugs</h5>
+                                <div class="form-group" style="margin-top : 0" *ngFor="let item of drugs; let i = index; ">
+                                    <div class="col-sm-10 col-xs-10">
+                                        <textarea id="txtDrugs{{i}}" [(ngModel)]="item.text" name="txtDrugs{{i}}" class="form-control" maxlength="100" placeholder="Drug"></textarea>
+                                    </div>
+                                    <div class="col-sm-2 col-xs-2">
+                                        <i class="zmdi zmdi-plus" (click)="addDrugs()"></i><i *ngIf="i !== 0" class="zmdi zmdi-close" (click)="removeDrugs()"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+
+                        </div>
+
+                    </form>
+                </div>
+                <div *ngIf="isAdd || isEdit" class="col-md-3">
+                    <div class="row clearfix">
+                        <h5>Files:</h5>
+                        <a *ngIf="files.length==0" (click)="addFiles()">Add Files</a>
+                        <div style="margin-top : 0" *ngFor="let item of files; let i = index;">
+                            <div class="col-sm-9 col-xs-9">
+                                <label for="file{{i}}" class="custom-file-upload">
+                                                    <i class="zmdi zmdi-cloud-upload"></i> Upload
+                                                </label>
+                                <input type="file" id="file{{i}}" (change)="onChange($event, i)" name="file{{i}}" />
+
+                            </div>
+                            <div class="col-sm-3 col-xs-3" style="padding-top: 8px;"> <i style="cursor:pointer" class="zmdi zmdi-plus" (click)="addFiles()"></i><i class="zmdi zmdi-close" style="margin-left:5px; cursor:pointer" (click)="removeFiles(i, item)" *ngIf="(user.UserRoleId<2 ||  item.reportId===null) "></i></div>
+                            <div class="col-md-12">
+                                {{item.text}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="isAdd || isEdit" class="col-md-3">
+                        <div class="row clearfix" style="margin :10px 0 30px 0; ">
+                                <div class="col-xs-10" *ngIf="!isMasterAdd">
+                                <input type="text"  [(ngModel)] = "searchOption" placeholder="Search {{selectedOption=='CMP' ? 'Complaint' : selectedOption=='ITG' ? 'Investigation' : selectedOption=='OBT' ? 'Observation' : selectedOption=='DGN' ? 'Diagnose' : selectedOption=='NOT' ? 'Notes' : 'Drug'   }}" name="search">
+                                </div>
+                                <div class="col-xs-9" *ngIf="isMasterAdd">
+                                        <input type="text" class="col-md-12" [(ngModel)] = "masterText" placeholder="Add {{selectedOption=='CMP' ? 'Complaint' : selectedOption=='ITG' ? 'Investigation' : selectedOption=='OBT' ? 'Observation' : selectedOption=='DGN' ? 'Diagnose' : selectedOption=='NOT' ? 'Notes' : 'Drug' }}" name="addMaster">
+                                        <input type="text" style="margin-top: 10px;" *ngIf="selectedOption=='DRG'" class="col-md-12" [(ngModel)] = "drugStrength" placeholder = "Drug Strength">
+                                        <input type="text" style="margin-top: 10px;" *ngIf="selectedOption=='DRG'" class="col-md-12" [(ngModel)] = "drugNote" placeholder = "Drug Note">
+                                   </div>
+                                <div class="col-xs-2"  *ngIf="!isMasterAdd">
+                                        <i class="zmdi zmdi-plus" (click) ="isMasterAdd = true; masterText = ''" style="cursor:pointer" title="Add {{selectedOption=='CMP' ? 'Complaint' : selectedOption=='ITG' ? 'Investigation' : selectedOption=='OBT' ? 'Observation' : selectedOption=='DGN' ? 'Diagnose' : selectedOption=='NOT' ? 'Notes' : 'Drug'   }}"></i>
+                                </div>  
+                                <div class="col-xs-3"  *ngIf="isMasterAdd">
+                                        <i [ngClass]="Aloading ? 'zmdi zmdi-save disabled' : 'zmdi zmdi-save'"  (click) ="saveMaster()" style="cursor:pointer" title="Save {{selectedOption=='CMP' ? 'Complaint' : selectedOption=='ITG' ? 'Investigation' : selectedOption=='OBT' ? 'Observation' : selectedOption=='DGN' ? 'Diagnose' : selectedOption=='NOT' ? 'Notes' : Drug   }}"></i>
+                                        &nbsp;
+                                        <i [ngClass]="Aloading ? 'zmdi zmdi-close disabled' : 'zmdi zmdi-close'" (click) ="isMasterAdd = false;drugStrength ='';drugNote ='';masterText=''" style="cursor:pointer" title="Cancel {{selectedOption=='CMP' ? 'Complaint' : selectedOption=='ITG' ? 'Investigation' : selectedOption=='OBT' ? 'Observation' : selectedOption=='DGN' ? 'Diagnose' : selectedOption=='NOT' ? 'Notes' : Drug   }}"></i>
+                                </div>
+                           </div>
+                    <div class="row clearfix">
+                        <div class="col-md-12">
+                            <select  [(ngModel)]="selectedOption">
+                                  <option value="CMP">Complaint</option>
+                                  <option value="ITG">Investigation</option>
+                                  <option value="OBT">Observation</option>
+                                  <option value="DGN">Diagnose</option>
+                                  <option value="NOT">Note</option>
+                                  <option value="DRG">Drug</option>
+                               </select>
+                        </div>
+                    </div>
+                 
+                    <div class="row clearfix" style="padding-top : 30px">
+                        <div id="master" class="col-md-12">
+                            <ul *ngIf="selectedOption=='CMP'">
+                                <li *ngFor="let item of complainList | filterText : 'ChiefComplaintDetail' : searchOption" (click)="setData(item.ChiefComplaintDetail)">{{item.ChiefComplaintDetail}} </li>
+                            </ul>
+                            <ul *ngIf="selectedOption=='ITG'">
+                                <li *ngFor="let item of investigationList | filterText : 'InvestigationDetail' : searchOption" (click)="setData(item.InvestigationDetail)">{{item.InvestigationDetail}} </li>
+                            </ul>
+                            <ul *ngIf="selectedOption=='OBT'">
+                                <li *ngFor="let item of observationList | filterText : 'ObservationDetail' : searchOption" (click)="setData(item.ObservationDetail)">{{item.ObservationDetail}} </li>
+                            </ul>
+                            <ul *ngIf="selectedOption=='DGN'">
+                                <li *ngFor="let item of diagnoseList | filterText : 'DiagnosesDetail' : searchOption" (click)="setData(item.DiagnosesDetail)">{{item.DiagnosesDetail}} </li>
+                            </ul>
+                            <ul *ngIf="selectedOption=='NOT'">
+                                <li *ngFor="let item of notesList | filterText : 'NotesDetail' : searchOption" (click)="setData(item.NotesDetail)">{{item.NotesDetail}} </li>
+                            </ul>
+                            <ul *ngIf="selectedOption=='DRG'">
+                                <li *ngFor="let item of drugsList| filterText : 'DrugsName' : searchOption" (click)="setData(item.DrugsName)">{{item.DrugsName}} </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="!isAdd && !isEdit" class="col-md-12">
+                    <div class="panel-group" id="accordion_10" role="tablist" aria-multiselectable="true">
+                        <div class="panel panel-col-blue-grey" *ngFor="let cl of clinicalNotesList ; let i = index" [attr.data-index]="i">
+                            <div class="panel-heading" role="tab" id="heading_{{i}}">
+                                <h4 class="panel-title "> <a role="button" data-toggle="collapse" data-parent="#accordion_10" href="#collapse_{{i}}" aria-expanded="true" class="col-md-10"> {{cl.AppointmentDay}}  {{cl.AppointmentTime}}</a> <a style="display:inline-block;"><i (click) ="editClinicalData(cl)" class="zmdi zmdi-edit"></i></a>                                    <a style="display:inline-block;" *ngIf="user.UserRoleId<2"><i class="zmdi zmdi-delete"  (click) = "deleteClinicalData(cl)" ></i></a>
+                                </h4>
+                            </div>
+                            <div id="collapse_{{i}}" class="panel-collapse collapse in" role="tabpanel">
+                                <div class="panel-body">
+                                    <div class="col-md-9">
+                                        <div *ngFor="let bt of extractDataFromClinicalNotes(cl.ClinicalNotesDeatail,'ChiefComplaint') ; let i=index ">
+                                            <b *ngIf="i==0">Complaints</b>
+                                            <p>{{bt.ChiefComplaint}}</p>
+
+                                        </div>
+                                        <div *ngFor="let bt of extractDataFromClinicalNotes(cl.ClinicalNotesDeatail,'Diagnoses'); let i=index">
+                                            <b *ngIf="i==0">Diagnoses</b>
+                                            <p>{{bt.Diagnoses}}</p>
+
+                                        </div>
+                                        <div *ngFor="let bt of extractDataFromClinicalNotes(cl.ClinicalNotesDeatail,'Investigation'); let i=index">
+                                            <b *ngIf="i==0">Investigations</b>
+                                            <p>{{bt.Investigation}}</p>
+
+                                        </div>
+                                        <div *ngFor="let bt of extractDataFromClinicalNotes(cl.ClinicalNotesDeatail,'Observation'); let i=index">
+                                            <b *ngIf="i==0">Observations</b>
+                                            <p>{{bt.Observation}}</p>
+
+                                        </div>
+                                        <div *ngFor="let bt of extractDataFromClinicalNotes(cl.ClinicalNotesDeatail,'Notes'); let i=index">
+                                            <b *ngIf="i==0">Notes</b>
+                                            <p>{{bt.Notes}}</p>
+
+                                        </div>
+                                        <div *ngFor="let bt of extractDataFromClinicalNotes(cl.ClinicalNotesDeatail,'Drugs'); let i=index">
+                                            <b *ngIf="i==0">Drugs</b>
+                                            <p>{{bt.Drugs}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div *ngFor="let bt of cl.ClinicalNotesReportDetail; let iIndex = index;">
+                                            <a href="{{bt.FilePath}}" download target="blank" >Preview</a>
+                                            <i class="zmdi zmdi-close" style="float:right;margin-top: 2px;cursor:pointer;display:none" (click)="deleteNoteReport(bt.Id, bt.FilePath,cl.ClinicalNotesReportDetail,iIndex)"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-col-blue-grey text-center" *ngIf="clinicalNotesList.length==0">
+                            <h3 style="margin : 200px 0 200px 0">Records Not found</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

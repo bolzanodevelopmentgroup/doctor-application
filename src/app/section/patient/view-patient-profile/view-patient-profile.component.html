@@ -1,0 +1,185 @@
+ 
+    <div class="container-fluid">
+        <div class="block-header">
+            <div class="row clearfix">
+                <h2 class="col-md-2" >
+                        Patient Profile
+                </h2>
+                <div class="col-md-3text-center" >
+                        <input (keyup) = "searchPatient()" [(ngModel)] = "search.text"  style="border-bottom:1px #434343 solid" name="username" type="text" class="form-control" placeholder="Search Patient" required>
+                </div>
+                <div class="col-md-7 text-center" style="font-size:14px;word-wrap:break-word;">
+                    <a [ngClass]="filterText === 'All' ? 'selectedColor' : 'defaultColor' " style="padding : 0 5px 0 0;" (click) = "filterByAlphabet('All')">All</a>
+                    <a [ngClass]="filterText === text ? 'selectedColor' : 'defaultColor' "  *ngFor="let text of searchAlphabets;" (click) = "filterByAlphabet(text)" style="padding : 0 5px 0 5px;">{{text}}</a>
+                   
+                </div>
+               
+                </div>
+        </div>        
+        <div class="row clearfix" style="margin-right :0 !important">
+            <div class="col-lg-3 col-md-3">
+                <div class="card">
+                    <div class="header">
+                        <h2>Patient List</h2>
+                    </div>
+                    <div class="body" style="min-height : 600px">
+                            <div class="tcol"> 
+                                    <!-- left side header-->
+                                    <div class="bg-white">
+                                        <button type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" [routerLink] = "id > 0 ?'../../../patient/createpatient' : '../../patient/createpatient'"> <i class="zmdi zmdi-plus"></i> Create Patient</button>
+                                    </div>
+                                    <!-- /left side header --> 
+                                    
+                                    <!-- left side body -->
+                                    <div id="external-events" *ngFor="let usr of Patients;">
+                                        <div [id]="usr.PatientId" [ngClass]="usrData ? hoveredDivId ===usr.PatientId || usr.UserId ===usrData.PatientId  ? color : defaultStyle : hoveredDivId ===usr.PatientId   ? color : defaultStyle" (mouseover)="changeStyle($event, usr.PatientId, $index)" (mouseout)="changeStyle($event, usr.PatientId, $index)"  class="event-name b-greensea doc-list"  (click) = "hoveredDivId =usr.PatientId;setUser(usr)  "><a href="#" class="p-profile-pix"><img src="{{usr.ProfilePicPath=='' ?  usr.PatientGender=='Female' ?'assets/images/female.gif' : 'assets/images/male.gif' : usr.ProfilePicPath}}" alt="user" class="img-circle img-responsive" width="25px" height="25px" style="display:inline-block; margin-right : 10px"></a> {{usr.PatientFirstName}} {{usr.PatientLastName}} -{{usr.Patient_PIN}} </div>
+ 
+                                    </div>
+                                    <div *ngIf="loading" style="margin-top : 100px" class="text-center">
+                                       <app-loader-data [loading]="loading"  ></app-loader-data>
+                                    </div>
+                                </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-9 col-sm-8 col-xs-12">
+                
+                <div class="card card-today-appt">
+                        <div  style="position:absolute; z-index: 99;top: 26px;left:0;color :rgba(0,0,0,0.4); width:100%">
+                                <div *ngIf="usrData" class="col-md-3" style="border-bottom : 1px rgba(0,0,0,0.12) solid; font-size:14px"> Name : {{usrData.PatientFirstName}} {{usrData.PatientLastName}}</div>
+                                <div *ngIf="usrData" class="col-md-2" style="border-bottom : 1px rgba(0,0,0,0.12) solid; font-size:14px"> ID : {{usrData.Patient_PIN}}</div>
+                                <div *ngIf="usrData" class="col-md-4" style="border-bottom : 1px rgba(0,0,0,0.12) solid; font-size:14px"> Email : {{usrData.PatientEmailAddress}}</div>
+                                <div *ngIf="usrData" class="col-md-3" style="border-bottom : 1px rgba(0,0,0,0.12) solid; font-size:14px"> Mobile : {{usrData.PatientPrimaryMobNo}}</div>
+                             </div>
+                    <div class="body" *ngIf="usrData"> 
+                        <!-- Nav tabs -->
+                        <ul class="nav nav-tabs tab-nav-right" role="tablist">
+                            <li role="presentation" class="active"><a href="#profile" data-toggle="tab" aria-expanded="false" title="Profile">Profile</a></li>
+                            <li role="presentation" (click) = "setActiveTab('APPOINTMENT')"><a href="#timeline" data-toggle="tab" aria-expanded="true" title="Appointments">Appointments</a></li>
+                            <li role="presentation" (click) = "setActiveTab('VITAL')"><a href="#vitalsign" data-toggle="tab" aria-expanded="true" title="Vital Sign">Vital Sign</a></li>
+                            <li role="presentation" (click) = "setActiveTab('CLINICAL')"><a href="#clinicalnotes" data-toggle="tab" aria-expanded="true" title="Clinical Notes">Clinical Notes</a></li>
+                            <li role="presentation" (click) = "setActiveTab('PRESCRIPTION')"><a href="#prescription" data-toggle="tab" aria-expanded="true" title="Prescriptions">Prescription</a></li>
+                            <li role="presentation"><a href="#print" data-toggle="tab" aria-expanded="true" title="Print">PrintOut</a></li> 
+                            <li role="presentation" style="display:none"><a href="#treatmentplan" data-toggle="tab" aria-expanded="true" title="Treatment sPlan">Treatment Plan</a></li>
+                            <li role="presentation" (click) = "setActiveTab('ADDAPPOINTMENT')"><a href="#appointment" data-toggle="tab" aria-expanded="true" title="Appointment"><i class="zmdi zmdi-calendar-check"></i></a></li>
+                            <li style="display:none"> <a class="text-muted" (click) = "bookAppointment(usr)" data-toggle="modal" data-target="#appointmentModal"  style="margin-left : 10px" title="Book Appointment"><i class="zmdi zmdi-calendar-check"></i></a>
+                            </li>
+                            <li role="presentation" ><a  (click)="sendFollowupMessage(usr)" style="text-decoration: underline; cursor: pointer" aria-expanded="false" title="Followup Message">Send Followup Message</a></li>
+                            <li role="presentation" ><a  (click)="sendFeedbackMessage(usr)" style="text-decoration: underline; cursor: pointer" aria-expanded="false" title="Feedback Message">Send Feedback Message</a></li>
+                        </ul>
+                        
+                        <!-- Tab panes -->
+                        <div class="tab-content">
+                            <div role="tabpanel" class="tab-pane fade in active" id="profile">
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" *ngIf = "!isEditProfile">
+                                    <div class=" card patient-profile">
+                                        <img width="100%" src="{{usrData.ProfilePicPath=='' ?  usrData.PatientGender=='Female' ?'assets/images/female.gif' : 'assets/images/male.gif' : usrData.ProfilePicPath}}" class="img-responsive" alt="">                              
+                                    </div>
+
+                                    <div class=" card patient-profile text-center" >
+                                        <a class="text-muted" title="Edit Patient" (click) = "editPatient(usrData)" style="margin-left : 10px" alt="Edit"><i class="zmdi zmdi-edit"></i></a>
+                                        <a class="text-muted " *ngIf="user.UserRoleId <2" title="Delete Patient" (click) = "deletePatient(usrData)"  style="margin-left : 10px"><i class="zmdi zmdi-delete"></i></a>
+                                                                           
+                                        <a class="text-muted event-remove" title="Show Medical History" data-toggle="modal" data-target="#historyModal" (click) = "showMedicalHistory(usrData)" style="margin-left : 10px; position:relative" alt="Add Medical History"><i class="material-icons medicalHistory" style="z-index:9">history</i><i class="material-icons medicalPlus" style="z-index:10">add</i></a>
+                                      
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-8 col-md-8 col-sm-6 col-xs-12" *ngIf = "!isEditProfile">    
+                                  
+                                    <div class="card">
+                                        <div class="header">
+                                            <h2>About Patient</h2>
+
+                                        </div>
+                                        <div class="body">
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12"> 
+                                              <strong>Name</strong>
+                                              <p>{{usrData.PatientFirstName}} {{usrData.PatientLastName}}</p>
+                                              <strong>Aadhar No</strong>
+                                              <p>{{usrData.PatientAadharID}}</p>
+                                              <strong>Gender</strong>
+                                              <p>{{usrData.PatientGender}}</p>
+                                              <strong>DOB</strong>
+                                              <p>{{usrData.PatientDOB}}</p>
+                                              <strong>Blood Group</strong>
+                                              <p>{{usrData.PatientBloodGroup}}</p>
+                                              <strong>Language</strong>
+                                              <p>{{usrData.PatientLanguagePreference}}</p>
+                                              <strong>Family</strong>
+                                              <p *ngIf="usrData.PatientFamily">{{usrData.PatientFamily}}</p>
+                                              <p *ngIf="!usrData.PatientFamily">&nbsp;</p>
+                                            </div>  
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12"> 
+                                                <strong>Patient ID</strong>
+                                                <p>{{usrData.Patient_PIN}}</p>
+                                                <strong>Email</strong>
+                                                <p>{{usrData.PatientEmailAddress}}</p>
+                                                <strong>Primary Number</strong>
+                                                <p *ngIf="usrData.PatientPrimaryMobNo">{{usrData.PatientPrimaryMobNo}}</p>
+                                                <p *ngIf="!usrData.PatientPrimaryMobNo">&nbsp;</p>
+                                                <strong>Age</strong>
+                                                <p *ngIf="usrData.PatientAge">{{usrData.PatientAge}}</p>
+                                                <p *ngIf="!usrData.PatientAge">&nbsp;</p>
+                                                <strong>Secondary Number</strong>
+                                                <p *ngIf="usrData.PatientSecondaryMobNo">{{usrData.PatientSecondaryMobNo}}</p>
+                                                <p *ngIf="!usrData.PatientSecondaryMobNo">&nbsp;</p>
+                                                <strong>Landline No</strong>
+                                                <p *ngIf="usrData.PatientLandLineNo">{{usrData.PatientLandLineNo}}</p>
+                                                <p *ngIf="!usrData.PatientLandLineNo">&nbsp;</p>
+                                                <strong>Medical History</strong>
+                                                <p *ngIf="usrData.MedicalHistoryText">{{usrData.MedicalHistoryText}}</p>
+                                                <p *ngIf="!usrData.MedicalHistoryText">&nbsp;</p>
+                                                <strong>Refer By</strong>
+                                                <p>{{usrData.PatientReferedBy}}</p>
+                                              </div>  
+                                              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"> 
+                                                  <hr>
+                                                  <strong>Address</strong>
+                                                  <address>{{usrData.PatientStreetAddress}}, {{usrData.PatientLocality}}, {{usrData.PatientCity}} {{usrData.PatientPinCode}}</address>
+                                              </div> 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" *ngIf = "isEditProfile">
+                                    <app-edit-patient [(patient)]="selectedObj" [(dob)]= "dob" (visibleChange) = "cancelEdit($event)"  (visibleSave) = "saveEdit($event)" [(medical)]="medicalHistoryData"></app-edit-patient>
+                                </div>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="timeline">
+                               <app-appointment *ngIf="usrData" [(patient)]="usrData"></app-appointment>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="vitalsign">
+                                    <app-vital-sign *ngIf="usrData" [(patient)]="usrData"></app-vital-sign>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="clinicalnotes">
+                                    <app-clinical-notes *ngIf="usrData" [(patient)]="usrData"></app-clinical-notes>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="prescription">
+                                <app-prescription *ngIf="usrData" [(patient)]="usrData"></app-prescription>
+                        </div>
+                            
+                            <div role="tabpanel" class="tab-pane fade" id="print">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4" style="padding : 5px 0 5px 0">
+                                    <select class="form-control"   name="cl" id="cl"  [(ngModel)]="appdata">
+                                            <option value="null">--Select Appointment--</option>
+                                            <option *ngFor="let cl of appointmentList" value="{{cl.AppointmentId}}">{{cl.AppointmentDay}} {{cl.AppointmentTime}}</option>
+                                        </select>
+                                 </div>
+                                 <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4" style="padding : 5px 0 5px 0">
+                                        <button style="margin-top: 8px;" *ngIf="appdata"  type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" (click) = "print()" > Print</button>
+                                  </div>
+                            </div>
+                            <div role="tabpanel" class="tab-pane fade" id="appointment" >
+                                <app-add-appointment *ngIf="usrData && isAddAppointment" [patientdata]="usrData"></app-add-appointment>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="body text-center"   *ngIf="!usrData" style="min-height : 600px; padding-top : 200px"> 
+                        <h4> Please select patient to view detail</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 

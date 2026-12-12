@@ -1,0 +1,10 @@
+.info-detail {
+   
+    border: 1px #999999 solid;
+    background: white;
+    width: 200px;
+
+}
+.close {
+    padding :0 5px;
+}

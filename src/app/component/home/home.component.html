@@ -1,0 +1,265 @@
+<!-- Page Loader -->
+<div class="page-loader-wrapper" [ngClass]=" isLoaded?'loader-open' : 'loader-close'">
+    <div class="loader">
+        <div class="preloader">
+            <div class="spinner-layer pl-cyan">
+                <div class="circle-clipper left">
+                    <div class="circle"></div>
+                </div>
+                <div class="circle-clipper right">
+                    <div class="circle"></div>
+                </div>
+            </div>
+        </div>
+        <p>Please wait...</p>
+    </div>
+</div>
+<!-- #END# Page Loader -->
+<!-- Overlay For Sidebars -->
+<div class="overlay"></div>
+<!-- #END# Overlay For Sidebars -->
+<!-- #Float icon -->
+<ul id="f-menu" class="mfb-component--br mfb-zoomin" data-mfb-toggle="hover">
+    <li class="mfb-component__wrap">
+        <a href="#" class="mfb-component__button--main g-bg-cyan">
+            <i class="mfb-component__main-icon--resting zmdi zmdi-plus"></i>
+            <i class="mfb-component__main-icon--active zmdi zmdi-close"></i>
+        </a>
+        <ul class="mfb-component__list">
+            <li>
+                <a [routerLink]="['appointment/viewappointment']" data-mfb-label="Doctor Schedule" class="mfb-component__button--child bg-blue">
+                    <i class="zmdi zmdi-calendar mfb-component__child-icon"></i>
+                </a>
+            </li>
+            <li>
+                <a [routerLink]="['patient/viewpatient']" data-mfb-label="Patients List" class="mfb-component__button--child bg-orange">
+                    <i class="zmdi zmdi-account-o mfb-component__child-icon"></i>
+                </a>
+            </li>
+
+            <li style="display:none">
+                <a href="payments.html" data-mfb-label="Payments" class="mfb-component__button--child bg-purple">
+                    <i class="zmdi zmdi-balance-wallet mfb-component__child-icon"></i>
+                </a>
+            </li>
+
+        </ul>
+    </li>
+</ul>
+<!-- #Float icon -->
+<!-- Morphing Search  -->
+<div id="morphsearch" class="morphsearch" style="display:none;">
+    <form class="morphsearch-form">
+        <div class="form-group m-0">
+            <input value="" type="search" placeholder="Search..." class="form-control morphsearch-input" />
+            <button class="morphsearch-submit" type="submit">Search</button>
+        </div>
+    </form>
+    <div class="morphsearch-content">
+        <div class="dummy-column">
+            <h2>People</h2>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar1.jpg" alt="" />
+                <h3>Sara Soueidan</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar4.jpg" alt="" />
+                <h3>Rachel Smith</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar3.jpg" alt="" />
+                <h3>Peter Finlan</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar6.jpg" alt="" />
+                <h3>Patrick Cox</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar5.jpg" alt="" />
+                <h3>Tim Holman</h3>
+            </a>
+        </div>
+        <div class="dummy-column">
+            <h2>Popular</h2>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar1.jpg" alt="" />
+                <h3>Sara Soueidan</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar4.jpg" alt="" />
+                <h3>Rachel Smith</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar3.jpg" alt="" />
+                <h3>Peter Finlan</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar6.jpg" alt="" />
+                <h3>Patrick Cox</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar5.jpg" alt="" />
+                <h3>Tim Holman</h3>
+            </a>
+        </div>
+        <div class="dummy-column">
+            <h2>Recent</h2>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar1.jpg" alt="" />
+                <h3>Sara Soueidan</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar4.jpg" alt="" />
+                <h3>Rachel Smith</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar3.jpg" alt="" />
+                <h3>Peter Finlan</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar6.jpg" alt="" />
+                <h3>Patrick Cox</h3>
+            </a>
+            <a class="dummy-media-object" href="#"> <img class="round" src="assets/images/random-avatar5.jpg" alt="" />
+                <h3>Tim Holman</h3>
+            </a>
+        </div>
+    </div>
+    <!-- /morphsearch-content -->
+    <span class="morphsearch-close"></span> </div>
+<!-- Top Bar -->
+<nav class="navbar clearHeader">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <a href="javascript:void(0);" class="bars"></a> <a class="navbar-brand" [routerLink]="['dashboard']">Pulastya Cadle's PMS</a> </div>
+        <ul class="nav navbar-nav navbar-right"style="display:none;">
+            <!-- Notifications -->
+            <li class="dropdown"> <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button"><i class="zmdi zmdi-notifications"></i> <span class="label-count">7</span> </a>
+                <ul class="dropdown-menu">
+                    <li class="header">NOTIFICATIONS</li>
+                    <li class="body">
+                        <ul class="menu">
+                            <li>
+                                <a href="javascript:void(0);">
+                                    <div class="icon-circle bg-light-green"><i class="zmdi zmdi-account-add"></i></div>
+                                    <div class="menu-info">
+                                        <h4>12 new members joined</h4>
+                                        <p> <i class="material-icons">access_time</i> 14 mins ago </p>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);">
+                                    <div class="icon-circle bg-cyan"><i class="zmdi zmdi-shopping-cart-plus"></i></div>
+                                    <div class="menu-info">
+                                        <h4>4 sales made</h4>
+                                        <p> <i class="material-icons">access_time</i> 22 mins ago </p>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);">
+                                    <div class="icon-circle bg-red"><i class="zmdi zmdi-delete"></i></div>
+                                    <div class="menu-info">
+                                        <h4><b>Nancy Doe</b> deleted account</h4>
+                                        <p> <i class="material-icons">access_time</i> 3 hours ago </p>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);">
+                                    <div class="icon-circle bg-orange"><i class="zmdi zmdi-edit"></i></div>
+                                    <div class="menu-info">
+                                        <h4><b>Nancy</b> changed name</h4>
+                                        <p> <i class="material-icons">access_time</i> 2 hours ago </p>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);">
+                                    <div class="icon-circle bg-blue-grey"><i class="zmdi zmdi-comment-alt-text"></i></div>
+                                    <div class="menu-info">
+                                        <h4><b>John</b> commented your post</h4>
+                                        <p> <i class="material-icons">access_time</i> 4 hours ago </p>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);">
+                                    <div class="icon-circle bg-light-green"><i class="zmdi zmdi-refresh-alt"></i></div>
+                                    <div class="menu-info">
+                                        <h4><b>John</b> updated status</h4>
+                                        <p> <i class="material-icons">access_time</i> 3 hours ago </p>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);">
+                                    <div class="icon-circle bg-purple"><i class="zmdi zmdi-settings"></i></div>
+                                    <div class="menu-info">
+                                        <h4>Settings updated</h4>
+                                        <p> <i class="material-icons">access_time</i> Yesterday </p>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="footer"> <a href="javascript:void(0);">View All Notifications</a> </li>
+                </ul>
+            </li>
+            <!-- #END# Notifications -->
+            <!-- Tasks -->
+
+            <!-- #END# Tasks -->
+            <li><a href="javascript:void(0);" class="js-right-sidebar" data-close="true"><i class="zmdi zmdi-settings"></i></a></li>
+        </ul>
+    </div>
+</nav>
+<!-- #Top Bar -->
+<section>
+    <app-left-sidebar></app-left-sidebar>
+    <app-right-sidebar></app-right-sidebar>
+</section>
+
+<section class="content profile-page">
+    <router-outlet></router-outlet>
+</section>
+
+<div class="color-bg"></div>
+<app-dialog [(visible)]="showDialog">
+    <div class="header">
+        <h4>{{Header}}</h4>
+
+    </div>
+    <div class="dialog-body col-md-12" style="font-size:14px">
+        {{messageDialog}}
+    </div>
+    <div class="col-md-12">
+        <button *ngIf="isPrompt" (click)="yes()" class="btn">Yes</button>
+        <button *ngIf="isPrompt" (click)="no()" class="btn">No</button>
+        <button *ngIf="!isPrompt" (click)="showDialog = !showDialog" class="btn">Close</button>
+    </div>
+</app-dialog>
+
+<div class="modal fade" *ngIf="showEditPatient"  [ngClass]="showEditPatient? 'in show' : '' " id="editModal" >
+    <div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-body">
+            <button data-dismiss="modal" class="close close-button" (click)="closePopup()"><i class="zmdi zmdi-close"></i></button>
+            <app-edit-patient (visibleChange)="closeDialog($event)" (visibleSave)="closeDialog($event)" [(patient)]="data" [(dob)]= "dob" [(medical)]="secondData"></app-edit-patient>
+        </div>
+        <!--  END modal body -->
+    </div>
+</div>
+</div>
+<div class="modal fade" *ngIf="showMedicalHistory"  [ngClass]="showMedicalHistory ? 'in show' : '' " id="historyModal">
+    <div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-body">
+            <button data-dismiss="modal" class="close close-button" (click)="closePopup()"><i class="zmdi zmdi-close"></i></button>
+            <app-view-medical-history (visibleChange)="closeDialog($event)" (visibleSave)="closeDialog($event)" [(patient)]="data" [(medical)]="secondData"></app-view-medical-history>
+        </div>
+        <!--  END modal body -->
+    </div>
+    </div>
+</div>
+
+<div class="modal fade" *ngIf="showAppointmentBooking"  [ngClass]="showAppointmentBooking ? 'in show' : '' " id="appointmentModal">
+    <div class="modal-dialog"> 
+    <div class="modal-content">
+        <div class="modal-body">
+            <button data-dismiss="modal" class="close close-button" (click)="closePopup()"><i class="zmdi zmdi-close"></i></button>
+            <app-add-appointment (visibleChange)="cancelDialog($event)" (visibleSave)="closeDialog($event)" [(doctor)]="data" [(patientdata)]="secondData" [(appdata)]="thirdData"></app-add-appointment>
+        </div>
+        <!--  END modal body -->
+    </div>
+    </div>
+</div>
+
+<div class="md-overlay" *ngIf="showOverlayx"></div>

@@ -1,0 +1,297 @@
+
+<div class="container-fluid">
+  <div class="row">
+      <div class="col-md-3">
+          <div class="card m-t-15">
+              <div class="body">
+                  <div class="tcol"> 
+                      <!-- left side header-->
+                      <div *ngIf="Userloading" style="position:absolute;top : 40px" class="text-center">
+                            <app-loader-data [loading]="Userloading"  ></app-loader-data>
+                       </div>
+                      <div class="bg-white">
+                          <button type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" [routerLink] = "['../../user/createuser']"> <i class="zmdi zmdi-plus"></i> Add Doctor</button>
+                      </div>
+                      <!-- /left side header --> 
+                      
+                      <!-- left side body -->
+                      <div id="external-events" *ngFor="let usr of Users;">
+                        <div [id]="usr.UserId" [ngClass]="usrData ? hoveredDivId ===usr.UserId || usr.UserId ===usrData.UserId  ? color : defaultStyle : hoveredDivId ===usr.UserId   ? color : defaultStyle" (mouseover)="changeStyle($event, usr.UserId, $index)" (mouseout)="changeStyle($event, usr.UserId, $index)"  class="event-name b-greensea doc-list"  (click) = "usrData =usr;setClinic(usr) "> {{usr.Type}} {{usr.FirstName}} <a class="pull-right text-muted event-remove" style="display:none"><i class="zmdi zmdi-delete"></i></a> </div>
+                      </div>
+                     
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-md-9">
+            <div class="card m-t-15">
+        
+            
+          <div class="body" *ngIf="usrData"> 
+                     <ul class="nav nav-tabs tab-nav-right" role="tablist">
+                          <li role="presentation" class="active"><a href="#schedule" data-toggle="tab" aria-expanded="false" (click) = "addSchedule()">Add Schedule</a></li>
+                          <li role="presentation" class=""><a href="#allschedule" data-toggle="tab" aria-expanded="true" (click) = "showSchedule()">View Schedule</a></li>
+                          <li role="presentation" class=""><a href="#copyschedule" data-toggle="tab" aria-expanded="true"  >Copy Schedule</a></li>
+                      </ul>
+                      
+                      <div class="tab-content">
+                              <div role="tabpanel" class="tab-pane fade in active" id="schedule">
+                                    <form (submit)="saveDoctorSchedule()"> 
+                                    <div class="row clearfix">
+                                            <div class="col-md-6">
+                                                <button type="submit" name="btnSubmit" id="btnSubmit" [disabled] = "schedulingLoading" class="btn btn-raised g-bg-cyan">Submit</button>
+                                                <button type="button" name="btnCancel" id="btnCancel" [disabled] = "schedulingLoading" class="btn btn-raised" (click) = "cancelData()">Cancel</button>
+                                            </div>
+                                            <div class="col-md-6">
+                                                    <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                                                    <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                                                    <app-loader-data [loading]="schedulingLoading"></app-loader-data>     
+                                            </div>
+                                        </div> 
+                                      <div class="row clearfix"  >
+                                      
+                                          <div class="col-sm-4"  >
+                                                <div class="col-sm-12"  >
+                                                    <select class="form-control"   name="cl" id="cl"  [(ngModel)]="appointment.AppointmentClinicId">
+                                                        <option value="null">--Select Clinic--</option>
+                                                        <option *ngFor="let cl of clinicsData" value="{{cl.ClinicId}}">{{cl.ClinicName}}</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-sm-12" style="min-height : 500px">
+                                                        <div  *ngFor="let tList of timeSlotsData;">
+                                                                <input type="checkbox"    [(ngModel)]="tList.isChecked" name="time" id="time{{tList.SlotId}}" class="filled-in chk-col-pink">
+                                                                <label for="time{{tList.SlotId}}">{{tList.SlotDescription}}</label>
+                                                              
+                                                        </div>
+                                                   </div>
+                                          </div>
+                                         
+                                          <div class="col-sm-6" style="min-height : 400px">
+                                            <my-date-range-picker name="mydaterange" [options]="myDateRangePickerOptions"
+                                            [(ngModel)]="appointmentDay" required></my-date-range-picker>
+                                          </div>
+                                          <div class="col-sm-2"  >
+                                                <div>
+                                                        <input type="checkbox" [checked] = "schedule.isMonday"    [(ngModel)]="schedule.isMonday" name="time" id="timeMon" class="filled-in chk-col-pink">
+                                                        <label for="timeMon">Monday</label>
+                                                      
+                                                </div>
+                                                <div>
+                                                        <input type="checkbox" [checked] = "schedule.isTuesday"   [(ngModel)]="schedule.isTuesday" name="time" id="timeTue" class="filled-in chk-col-pink">
+                                                        <label for="timeTue">Tuesday</label>
+                                                      
+                                                </div>
+                                                <div>
+                                                        <input type="checkbox"  [checked] = "schedule.isWednesday"   [(ngModel)]="schedule.isWednesday" name="time" id="timeWed" class="filled-in chk-col-pink">
+                                                        <label for="timeWed" id="wedtext">Wednesday</label>
+                                                      
+                                                </div>
+                                                <div>
+                                                        <input type="checkbox"  [checked] = "schedule.isThursday"   [(ngModel)]="schedule.isThursday" name="time" id="timeThu" class="filled-in chk-col-pink">
+                                                        <label for="timeThu">Thursday</label>
+                                                      
+                                                </div>
+                                                <div>
+                                                        <input type="checkbox"  [checked] = "schedule.isFriday"   [(ngModel)]="schedule.isFriday" name="time" id="timeFri" class="filled-in chk-col-pink">
+                                                        <label for="timeFri">Friday</label>
+                                                      
+                                                </div>
+                                                <div>
+                                                        <input type="checkbox"  [checked] = "schedule.isSaturday"   [(ngModel)]="schedule.isSaturday" name="time" id="timeSat" class="filled-in chk-col-pink">
+                                                        <label for="timeSat">Saturday</label>
+                                                      
+                                                </div>
+                                                <div>
+                                                        <input type="checkbox"  [checked] = "schedule.isSunday"   [(ngModel)]="schedule.isSunday" name="time" id="timeSun" class="filled-in chk-col-pink">
+                                                        <label for="timeSun">Sunday</label>
+                                                      
+                                                </div>
+                                          </div>
+
+                                      </div> 
+                                    </form>   
+                              </div>
+                              <div role="tabpanel" class="tab-pane fade in" id="allschedule" style="position:relative">
+                                <h2 class="card-inside-title" style="width : 50%;display : inline-block">Doctor Schedule
+                                        
+                                </h2>
+                                <div  style="display : inline-block" class="text-center">
+                                        <app-loader-data [loading]="scheduleLoading"  ></app-loader-data> 
+                                        <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                                        <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                                   </div>
+                                <div class="row clearfix">
+                                    <div class="col-sm-12">
+                                        <div class="col-sm-4">
+                                            <my-date-range-picker name="mydaterange" [options]="scheduleDateOption"
+                                            [(ngModel)]="scheduleDate" required></my-date-range-picker>
+                                         </div>
+                                         <div class="col-sm-3">
+                                            <div class="col-sm-12"  >
+                                                <select class="form-control"   name="cl" id="cl"  [(ngModel)]="scheduleClinicId">
+                                                    <option value="null">--Select Clinic--</option>
+                                                    <option *ngFor="let cl of clinicsData" value="{{cl.ClinicId}}">{{cl.ClinicName}}</option>
+                                                </select>
+                                            </div>
+                                            
+                                         </div>
+                                         <div class="col-sm-5">
+                                                <button type="button" [disabled] = "scheduleLoading" class="btn btn-raised btn-primary btn-sm" (click) = "searchSchedule()" style="margin-top: 2px;"> search</button>
+                                              
+                                         </div>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <button type="button" [disabled] = "disableSchedule" class="btn btn-raised btn-primary btn-sm" (click) = "deactivateAllSchedule()" style="margin-top: 2px;"> Deactivate Schedule</button>
+                                        <button type="button" [disabled] = "disableSchedule" class="btn btn-raised btn-primary btn-sm" (click) = "activateAllSchedule()" style="margin-top: 2px;"> Activate Schedule</button>
+                                    </div>
+
+                                </div> 
+                                <div class="row clearfix">
+                                    <div style="display:none" class="col-sm-4" *ngFor="let data of scheduleData" >
+                                            <h2 class="card-inside-title">{{data.StartDate}} &nbsp; {{data.Day}}</h2>
+                                            <div class="row clearfix" *ngFor="let schedule of data.AppointmentSchedule" style = "margin-bottom :10px">
+                                                <div class="col-sm-12">
+                                                    <div class="row">
+                                                          <div class="col-sm-12">
+                                                                <label class="col-md-4"> Slot </label>
+                                                                <label class="col-md-6">: {{schedule.AppointmentTime}} </label>
+                                                                <span class="col-md-2"  style="cursor:pointer" *ngIf="!schedule.AppointmentIsBooked"> <i class="zmdi zmdi-delete" (click) = "deleteSchedule(data.StartDate,schedule.AppointmentTime )" title="Delete Schedule" ></i> </span>
+                                                                <span class="col-md-2"  style="cursor:pointer" *ngIf="schedule.AppointmentIsScheduledActive && schedule.AppointmentIsBooked && !schedule.AppointmentIsCancelled"> <i class="zmdi zmdi-close" (click) ="cancelAppointment()" title="Cancel Appointment" ></i></span>
+                                                          </div>
+                                                    </div>
+                                                    <div class="row">
+                                                            <div class="col-sm-12">
+                                                                  <label class="col-md-4"> IsBooked</label>
+                                                                  <label class="col-md-6">: {{schedule.AppointmentIsCancelled ? 'No' : schedule.AppointmentIsBooked ? 'Yes' : 'No'}} </label>
+                                                                  <span class="col-md-2" style="cursor:pointer" *ngIf="!schedule.AppointmentIsBooked && schedule.AppointmentIsScheduledActive"> <i class="zmdi zmdi-calendar-check" (click) = "bookAppointment()" title="Book Appointment" ></i> </span>
+                                                                  <span class="col-md-2" style="cursor:pointer" *ngIf="schedule.AppointmentIsBooked && schedule.AppointmentIsScheduledActive"><a [routerLink] = "['../../patient/patientprofile', schedule.AppointmentPatientId]"><i class="zmdi zmdi-eye" title="View Appointment"></i></a> </span>
+                                                                  
+                                                            </div>
+                                                      </div>
+                                                      <div class="row">
+                                                            <div class="col-sm-12">
+                                                                    <label class="col-md-4"> IsCancel</label>
+                                                                    <label class="col-md-6">: {{schedule.AppointmentIsCancelled ? 'Yes' : 'No'}} </label>
+                                                                    <span class="col-md-2"  style="cursor:pointer" *ngIf="schedule.AppointmentIsScheduledActive"> <i class="zmdi zmdi-block" (click) = "deactivateSchedule(data.StartDate,schedule.AppointmentTime )" title="Deactivate Schedule"></i> </span>
+                                                            </div>
+                                                      </div>
+                                                      <div class="row" *ngIf="schedule.AppointmentPatientName">
+                                                            <div class="col-sm-12">
+                                                                    <label class="col-md-4"> Patient Name : </label>
+                                                                    <label class="col-md-8"> {{schedule.AppointmentPatientName}} </label>
+                                                            </div>
+                                                      </div>
+                                                </div>
+                                            </div>
+
+                                    </div>
+
+                                    <div class="panel-group col-md-12" id="accordion_10" role="tablist" aria-multiselectable="true">
+                                        <div class="panel  col-md-6" *ngFor="let data of scheduleData; let i = index">
+                                            <div class="panel-heading" role="tab" id="heading{{i}}_10">
+                                                <h4 class="panel-title "> <a role="button" data-toggle="collapse" data-parent="#accordion_10" href="#collapse{{i}}_10" aria-expanded="true" class="col-md-10" >{{data.StartDate}} &nbsp; {{data.Day}}</a>  
+                                                    <input type="checkbox" id="chk{{i}}" [(ngModel)] = "data.Checked" name="chk{{i}}" [checked]="data.Checked"><label for="chk{{i}}" (click) = "setDeactivatedDates(data)">Select</label>
+                                                </h4>
+                                              </div>
+                                            <div id="collapse{{i}}_10" class="panel-collapse collapse" role="tabpanel" >
+                                                <div class="panel-body">
+                                                        <div class="row clearfix" *ngFor="let schedule of data.AppointmentSchedule" style = "margin-bottom :10px">
+                                                      
+                                                            
+ 
+                                                                       
+                                                                            <div class="col-md-4 col-sm-4 col-xs-4">Slot: </div>
+                                                                            <div class="col-md-6 col-xs-6 col-sm-6"> {{schedule.AppointmentTime}}</div>
+                                                                            <div class="col-md-2 col-xs-2 col-sm-2"  style="cursor:pointer" *ngIf="schedule.AppointmentIsCancelled || !schedule.AppointmentIsBooked"> <i class="zmdi zmdi-delete" (click) = "deleteSchedule(data.StartDate,schedule.AppointmentTime )" title="Delete Schedule" ></i> </div>
+                                                                            <div class="col-md-2 col-xs-2 col-sm-2"  style="cursor:pointer" *ngIf="schedule.AppointmentIsScheduledActive && schedule.AppointmentIsBooked && !schedule.AppointmentIsCancelled"> <i class="zmdi zmdi-close" (click) ="cancelAppointment(data.StartDate,schedule.AppointmentTime )" title="Cancel Appointment" ></i></div>
+                                                                       
+                                                                            <div class="clearfix"></div>
+                                                                
+                                                                         
+                                                                              <label class="col-md-4 col-sm-4 col-xs-4"> IsBooked</label>
+                                                                              <label class="col-md-6 col-xs-6 col-sm-6">: {{schedule.AppointmentIsCancelled ? 'No' : schedule.AppointmentIsBooked ? 'Yes' : 'No'}} </label>
+                                                                              <div class="col-md-2 col-xs-2 col-sm-2" style="cursor:pointer" *ngIf="(schedule.AppointmentIsCancelled || !schedule.AppointmentIsBooked) && schedule.AppointmentIsScheduledActive"> <i class="zmdi zmdi-calendar-check" (click) = "bookAppointment(data.StartDate,schedule.AppointmentSlotId )" title="Book Appointment" ></i> </div>
+                                                                              <div class="col-md-2 col-xs-2 col-sm-2" style="cursor:pointer" *ngIf="schedule.AppointmentIsBooked && !schedule.AppointmentIsCancelled && schedule.AppointmentIsScheduledActive"><a [routerLink] = "['../../patient/patientprofile', schedule.AppointmentPatientId]"><i class="zmdi zmdi-eye" title="View Appointment"></i></a> </div>
+                                                                              
+                                                                              <div class="clearfix"></div>
+                                                                  
+                                                                   
+                                                                       
+                                                                                <label class="col-md-4 col-sm-4 col-xs-4"> IsCancel</label>
+                                                                                <label class="col-md-6 col-xs-6 col-sm-6">: {{schedule.AppointmentIsCancelled ? 'Yes' : 'No'}} </label>
+                                                                                <div class="col-md-2 col-xs-2 col-sm-2"  style="cursor:pointer" *ngIf="schedule.AppointmentIsScheduledActive"> <i class="zmdi zmdi-block" (click) = "deactivateSchedule(data.StartDate,schedule.AppointmentTime )" title="Deactivate Schedule"></i> </div>
+                                                                                <div class="col-md-2 col-xs-2 col-sm-2"  style="cursor:pointer" *ngIf="!schedule.AppointmentIsScheduledActive"> <i class="zmdi zmdi-check" (click) = "activateSchedule(data.StartDate,schedule.AppointmentTime )" title="Activate Schedule"></i> </div>
+                                                                                <div class="clearfix"></div>
+                                                                  
+                                                                  
+                                                                        <div  *ngIf="schedule.AppointmentPatientName">
+                                                                                <div class="col-md-4 col-xs-4 col-sm-4"> Patient Name : </div>
+                                                                                <div class="col-md-8 col-xs-8 col-sm-8"> {{schedule.AppointmentPatientName}} </div>
+                                                                        </div>
+                                                                        <div class="clearfix "></div>
+                                                             
+                                                        
+                                                        </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                         
+                                    </div>
+
+
+
+
+
+
+
+
+
+                                </div>
+
+                              </div>
+                              <div role="tabpanel" class="tab-pane fade in" id="copyschedule">
+                                <form (submit)="copyDoctorSchedule()"> 
+                                <div class="row clearfix">
+                                        <div class="col-xs-6">
+                                            <button type="submit" name="btnSubmit" id="btnSubmit" [disabled] = "schedulingLoading" class="btn btn-raised g-bg-cyan">Submit</button>
+                                            <button type="button" style="display:none" name="btnCancel" id="btnCancel" [disabled] = "schedulingLoading" class="btn btn-raised" (click) = "cancelData()">Cancel</button>
+                                        </div>
+                                        <div class="col-xs-6">
+                                                <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                                                <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                                                <app-loader-data [loading]="schedulingLoading"></app-loader-data>     
+                                        </div>
+                                    </div> 
+                                  <div class="row clearfix"  >
+                                  
+                                      <div class="col-sm-3"  >
+                                        <my-date-picker id="copydate" name="mydate"  [options]="dtOptions" [(ngModel)]="appDate"  required></my-date-picker>
+                                      </div>
+                                     
+                                      <div class="col-sm-5" style="min-height : 500px">
+                                        <my-date-range-picker name="mycopydaterange" [options]="copyDateOption"
+                                        [(ngModel)]="appointmentCopyDay" required></my-date-range-picker>
+                                      </div>
+                                      <div class="col-sm-3">
+                                        <div class="col-sm-12"  >
+                                            <select class="form-control"   name="cl" id="cl"  [(ngModel)]="scheduleClinicId">
+                                                <option value="null">--Select Clinic--</option>
+                                                <option *ngFor="let cl of clinicsData" value="{{cl.ClinicId}}">{{cl.ClinicName}}</option>
+                                            </select>
+                                        </div>
+                                        
+                                     </div>
+
+                                  </div> 
+                                </form>   
+                          </div>
+                     </div>
+          </div>
+          <div class="body" *ngIf="!usrData" style="min-height : 300px; padding-top:110px; text-align : center">
+                  <h3>Please select user</h3>
+          </div>
+        
+      </div>
+      </div>
+  </div>
+</div>

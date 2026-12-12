@@ -1,0 +1,215 @@
+<div class="container-fluid">
+    <div class="block-header">
+        <h2>Edit Patient</h2>    
+        <div class="text-center" style="width : 60%;display : inline-block; text-align : right">
+                        <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                        <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                </div>
+                <div class="text-center" style="width : 10%;display : inline-block; ">
+                    <div *ngIf="loading">
+                           <img src="../../../../assets/images/loading.gif" width="30px" height="30px"/>
+                    </div>  
+               </div>  
+    </div>
+    <div class="row clearfix">
+  <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+    <div class="card">
+      <div class="body" id="editBody">
+          <form name="editpatient" (submit) = "updatePatient()">
+                    <div class="row clearfix">
+                        <div class="col-sm-4 col-xs-12">
+                            <div class="form-group">
+                                <div class="form-line">
+                                    <input type="text" id="txtFirstName" name="txtFirstName" class="form-control"  [(ngModel)]  = "patient.PatientFirstName"  placeholder="First Name">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-xs-12">
+                            <div class="form-group">
+                                <div class="form-line">
+                                    <input type="text" id="txtLastName" name="txtLastName" class="form-control"   [(ngModel)]  = "patient.PatientLastName" placeholder="Last Name">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" id="txtPatientPin" name="txtPatientPin" class="form-control"   [(ngModel)]  = "patient.Patient_PIN" placeholder="Patient ID">
+                                    </div>
+                                </div>
+                            </div>
+                        
+                    </div>
+                    <div class="row clearfix">    
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <input type="text" class="form-control"  [(ngModel)]  = "patient.PatientEmailAddress" id="email" name="email" placeholder="Enter Your Email">
+                                        </div>
+                                    </div>
+                                </div> 
+                                                
+                        <div class="col-sm-2 col-xs-12">
+                            <div class="form-group">
+                                <div class="form-line">
+                                        <select class="form-control" [(ngModel)]  = "patient.PatientGender" id="gender" name="gender">
+                                            <option value="">-- Gender --</option>
+                                            <option value="MALE">Male</option>
+                                            <option value="FEMALE">Female</option>
+                                        </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-xs-12">
+                            <div class="form-group">
+                                <div class="form-line">
+                                        <my-date-picker name="dob" id="dob" (dateChanged)="onDateChanged($event)" [options]="myDatePickerOptions" placeholder="DOB" [(ngModel)]="dob" readonly="readonly" ></my-date-picker>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 col-xs-12">
+                                        <div class="form-group">
+                                            <div class="form-line">
+                                                <input type="text" id="txtAge" name="txtAge" class="form-control"  [(ngModel)]  = "patient.PatientAge" placeholder="Patient Age" >
+                                            </div>
+                                        </div>
+                                    </div>                                
+                     
+                    </div>
+                    <div class="row clearfix">
+                                <div class="col-sm-3 col-xs-12">
+                                                <div class="form-group">
+                                                    <div class="form-line">
+                                                        <input type="text" id="txtAadhar" name="txtAadhar" class="form-control"  [(ngModel)]  = "patient.PatientAadharID" placeholder="Aadhar Mo">
+                                                    </div>
+                                                </div>
+                                            </div>     
+                            <div class="col-sm-3 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientBloodGroup" id="bg" name="bg" class="form-control" placeholder="Blood Group">
+                                            </div>
+                                    </div>
+                            </div>
+                            <div class="col-sm-3 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientReferedBy" id="refered" name="refered" class="form-control" placeholder="Refer By">
+                                            </div>
+                                    </div>
+                            </div>
+                            <div class="col-sm-3 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientFamily" id="familiy" name="familiy" class="form-control" placeholder="Family">
+                                            </div>
+                                    </div>
+                            </div>
+                    </div>
+                    <div class="row clearfix">    
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <input type="text" class="form-control"  [(ngModel)]  = "patient.PatientPrimaryMobNo" id="pmn" name="pmn" placeholder="Primay Mobile">
+                                        </div>
+                                    </div>
+                                </div>  
+                                <div class="col-sm-4 col-xs-12">
+                                        <div class="form-group">
+                                            <div class="form-line">
+                                                <input type="text" [(ngModel)]  = "patient.PatientSecondaryMobNo" id="psm" name="psm" class="form-control" placeholder="Secondary Mobile">
+                                            </div>
+                                        </div>
+                                    </div>                      
+                        <div class="col-sm-4 col-xs-12">
+                            <div class="form-group">
+                                <div class="form-line">
+                                        <select class="form-control" [(ngModel)]  = "patient.PatientLanguagePreference" id="lp" name="lp">
+                                            <option value="null">-- Language --</option>
+                                            <option value="English">English</option>
+                                            <option value="Hindi">Hindi</option>
+                                            <option value="Punjabi">Punjabi</option>
+                                        </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row clearfix">
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientLandLineNo" id="ld" name="ld" class="form-control" placeholder="Landline No">
+                                            </div>
+                                    </div>
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientStreetAddress" id="sa" name="sa" class="form-control" placeholder="Address">
+                                            </div>
+                                    </div>
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientLocality" id="locality" name="locality" class="form-control" placeholder="locality">
+                                            </div>
+                                    </div>
+                            </div>
+                    </div>
+                    <div class="row clearfix">
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientCity" id="pc" name="pc" class="form-control" placeholder="City">
+                                            </div>
+                                    </div>
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <input type="text" [(ngModel)]  = "patient.PatientPinCode" id="pcode" name="pcode" class="form-control" placeholder="Patient ID">
+                                            </div>
+                                    </div>
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                    <div class="form-group">
+                                            <div class="form-line">
+                                                    <select class="form-control" [(ngModel)]  = "patient.MedicalHistoryId" id="hid" name="hid">
+                                                            <option value="null">-- Medical History --</option>
+                                                            <option *ngFor="let hs of medical" value="{{hs.MedHistoryId}}">{{hs.MedHistoryHeaderText}}</option>
+                                                    </select>
+                                            </div>
+                                    </div>
+                            </div>
+                    </div>
+                    <div class="row clearfix">
+                        <div class="col-sm-4 col-xs-12">
+                                <h5>Profile Pic:</h5>
+                                <div  style="margin-top : 0" >
+                                        <div class="col-sm-9">
+                                                <label for="file" class="custom-file-upload">
+                                                        <i class="zmdi zmdi-cloud-upload"></i> Upload
+                                                    </label>
+                                            <input type="file"  id="file" (change)="onChange($event)"  name="file"   />
+    
+                                        </div>
+                                         <div class="col-md-12">
+                                                {{text}}
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+                    <div class="row clearfix">
+                        <div class="col-xs-12">
+                            <button type="submit"  class="btn btn-raised g-bg-cyan">Submit</button>
+                            <button type="button" data-dismiss="modal" class="btn btn-raised" (click) = "close()">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+                </div>
+           </div>
+    </div>
+  </div>
+</div>
+ 

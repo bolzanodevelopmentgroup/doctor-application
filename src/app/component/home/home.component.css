@@ -1,0 +1,44 @@
+.header {
+    border-bottom: 1px #929292 solid;
+    margin-top: -5px;
+}
+
+.header h4 {
+    margin-top: 0;
+}
+
+.dialog-body {
+    padding: 20px;
+    min-height: 80px;
+    border-bottom: 1px #929292 solid;
+}
+
+.md-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    visibility: visible;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.7);
+    -webkit-transition: all 0.3s;
+    -moz-transition: all 0.3s;
+    transition: all 0.3s;
+}
+
+.loader-open {
+    display: block;
+}
+
+.loader-close {
+    display: none;
+}
+
+.show {
+    display:block;
+}
+
+.close-button {
+    color:#000 !important
+}

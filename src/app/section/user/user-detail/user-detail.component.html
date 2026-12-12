@@ -1,0 +1,227 @@
+
+ 
+    <div class="container-fluid">
+        <div class="row clearfix">
+            <div class="col-md-12 p-l-0 p-r-0">
+                <section class="boxs-simple">
+                    <div class="profile-header">
+                        <div class="profile_info" *ngIf="usrData">
+                            <div class="profile-image"> <img src="assets/images/random-avatar7.jpg" alt=""> </div>
+                            <h4 class="mb-0"><strong>{{usrData.Type}} {{usrData.FirstName}}</strong> {{usrData.LastName}}</h4>
+                            <span class="text-muted col-white" style="display:none">{{usrData.UserName}}</span>
+                            <span class="text-muted col-white">{{usrData.SpecializationText}}</span>
+           
+                            <p class="social-icon" style="display:none">
+                                <a title="Twitter" href="#"><i class="zmdi zmdi-twitter"></i></a>
+                                <a title="Facebook" href="#"><i class="zmdi zmdi-facebook"></i></a>
+                               
+                            </p>
+                        </div>
+                        <div class="profile_info" *ngIf="!usrData" style="min-height: 210px;">
+                               
+                        </div>
+                    </div>
+                    <div class="profile-sub-header">
+                        <div class="box-list">
+                            <ul class="text-center">
+                                <li *ngIf="usrData"> <a [routerLink] ="id> 0 ? ['../../../appointment/viewappointment/',usrData.UserId]:['../../appointment/viewappointment/',usrData.UserId] " class=""><i class="zmdi zmdi-email"></i>
+                                    <p>Appointments</p>
+                                    </a> </li>
+                                <li *ngIf="usrData" style="display:none"> <a [routerLink] ="id> 0 ? ['../../../patient/patientprofile/',usrData.UserId]:['../../patient/patientprofile/',usrData.UserId] "><i class="zmdi zmdi-format-subject"></i>
+                                    <p>Patients</p>
+                                    </a> </li>
+                                <li *ngIf="!usrData"> <a   class="" style="cursor:default"><i class=""></i>
+                                        <p>Select User/Doctor</p>
+                                 </a> </li>   
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Users List</h2>
+                    </div>
+                    <div class="body">
+                            <div class="tcol"> 
+                                    <!-- left side header-->
+                                    <div class="bg-white">
+                                       
+                                        <button type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" [routerLink] = "id> 0 ?'../../../user/createuser': '../../user/createuser'"> <i class="zmdi zmdi-plus"></i> Create User</button>
+                                    </div>
+                                    <!-- /left side header --> 
+                                    
+                                    <!-- left side body -->
+                                    <div id="external-events" *ngFor="let usr of Users;">
+                                        <div [id]="usr.UserId" [ngClass]="usrData ? hoveredDivId ===usr.UserId || usr.UserId ===usrData.UserId  ? color : defaultStyle : hoveredDivId ===usr.UserId   ? color : defaultStyle" (mouseover)="changeStyle($event, usr.UserId, $index)" (mouseout)="changeStyle($event, usr.UserId, $index)"  class="event-name b-greensea doc-list"  (click) = "setUser(usr) "> {{usr.Type}} {{usr.FirstName}} <a class="pull-right text-muted event-remove" (click) = "deleteUser(usr)" style="cursor : pointer"><i class="zmdi zmdi-delete"></i></a> </div>
+ 
+                                    </div>
+                                </div>
+                        
+                    </div>
+                </div>
+             
+            </div>
+            <div class="col-lg-8 col-md-8 col-sm-6 col-xs-12">
+                <div class="card card-today-appt">
+                    <div class="body" *ngIf="usrData"> 
+                            <ul class="nav nav-tabs tab-nav-right" role="tablist">
+                                    <li role="presentation" class="active"><a href="#profile" data-toggle="tab" aria-expanded="false">User Profile</a></li>
+                                    <li role="presentation" class=""><a href="#timelinetab" data-toggle="tab" aria-expanded="true">Today Appointment</a></li>
+                                    <li role="presentation"><a href="#patient" data-toggle="tab" aria-expanded="true">Today Patient</a></li>
+                                    <li role="presentation" style="display:none;"><a style="cursor:pointer" (click) = "bookAppointment(usrData)" >Book Appointment</a></li>
+                                    <li role="presentation" style="display:none"><a href="#patient" data-toggle="tab" aria-expanded="true">Reviews</a></li>
+                                </ul>
+                                
+                                <div class="tab-content">
+                                        <div role="tabpanel" class="tab-pane fade in active" id="profile">
+                                                <h2 class="card-inside-title">Account Settings   </h2>
+                                                <div class="row clearfix">
+                                             
+                                                         
+                                                             
+                                                                 <div class="col-sm-4 col-md-4 col-xs-4">User Name: </div><div class="col-sm-8 col-md-8 col-xs-8">{{usrData.UserName}}</div>
+                                                                    
+                                                            <div class="clearfix"></div>
+                                                        
+                                                         
+                                                                
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Name: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.FirstName}} {{usrData.LastName}}</div>
+                                                                           
+                                                                
+                                                                     <div class="clearfix"></div>
+                                                               
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Role: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.UserRole}}</div>
+                                                                           
+                                                                
+                                                                     <div class="clearfix"></div>
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Specialization: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.UserSpecialize}}</div>
+                                                                           
+                                                               
+                                                                     <div class="clearfix"></div>
+                                                                 
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Phone: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.ContactNo}}</div>
+                                                                           
+                                                                
+                                                                     <div class="clearfix"></div>
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Email: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.Email}}</div>
+                                                                           
+                                                        
+
+                                                        <div class="form-group" style="display:none">
+                                                               
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Facebook Url: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.FacebookProfile}}</div>
+                                                                           
+                                                                
+                                                        </div>
+
+                                                        <div class="form-group" style="display:none">
+                                                               
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Linkedin Url: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.LinkedInProfile}}</div>
+                                                                           
+                                                               
+                                                        </div>
+
+                                                        <div class="clearfix"></div>
+                                                               
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Organization: </div><div class="col-sm-8 col-md-8 col-xs-8"> {{usrData.OrganizationName}}</div>
+                                                                           
+                                                              
+                                                        
+
+                                                                     <div class="clearfix"></div>
+                                                                
+                                                                     <div class="col-sm-4 col-md-4 col-xs-4">Clinic List: </div>
+                                                                     <div class="col-sm-8 col-md-8 col-xs-8">
+                                                                          <div *ngFor="let cl of usrData.UserClinic;"> {{cl.AssociateClinicName}}</div>
+                                                                        
+                                                                     </div>   
+                                                                           
+                                                                
+                                                        
+                                                         
+                                                    </div>
+                                                 
+                                             
+                                        </div>
+                                        <div role="tabpanel" class="tab-pane fade" id="timelinetab">
+                                                <div style="position:absolute; z-index:99;top:10px;">
+                                                        <div class="col-md-5"> 
+                                                            <my-date-picker id="copydate" name="mydate" (dateChanged)="onDateChanged($event)" [options]="dtOptions" [(ngModel)]="appDate"  required></my-date-picker>
+                                                       </div>
+                                                       <div class="col-md-5">
+                                                               <select class="form-control"   name="cl" id="cl"  [(ngModel)]="userClinic">
+                                                                   <option value="null">--Select Clinic--</option>
+                                                                   <option *ngFor="let cl of usrData.UserClinic" value="{{cl.AssociateClinicId}}">{{cl.AssociateClinicName}}</option>
+                                                               </select>
+                                                       </div>
+                                                       <div class="col-md-2">
+                                                               <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                                                               <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                                                               <app-loader-data [loading]="apploading"></app-loader-data>   
+                                                        </div>
+                                                    </div>
+                                            <div id="timeline">      
+                                            <div class="timeline-body">
+                                                    
+                                                <div class="timeline m-border">
+                                                    <div class="timeline-item border-info" *ngFor = "let app of appointments">
+                                                        <div class="item-content">
+                                                            <div class="text-small col-md-12">Time: {{app.AppointmentTime}}<div style="float : right; margin-right :50px; cursor:pointer"><a [routerLink] = "['../../patient/patientprofile', app.AppointmentPatientId]" style="margin-right : 15px"><i class="zmdi zmdi-eye"></i></a> <i  *ngIf="!app.AppointmentIsCancelled" class="zmdi zmdi-close" (click) ="cancelAppointment(app)" alt="Cancel Appointment" ></i></div></div>
+                                                            <p>Name : {{app.AppointmentPatientName}}</p>
+                                                            <p>Email : {{app.AppointmentPatientMail}}</p>
+                                                            <p>Phone : {{app.AppointmentPatientContactNo}}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                           </div>  
+                                        </div>
+                                        <div role="tabpanel" class="tab-pane fade" id="patient">
+                                                <div class="timeline-body">
+                                                        
+                                                    <div class="timeline m-border">
+                                                        <div class="timeline-item border-info" *ngFor = "let app of patientsData">
+                                                            <div class="item-content">
+                                                                <p>Name : {{app.PatientFirstName}} {{app.PatientLastName}}</p>
+                                                                <p>Email : {{app.PatientEmailAddress}}</p>
+                                                                <p>Phone : {{app.PatientPrimaryMobNo}}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                        </div>
+                                        <div role="tabpanel" class="tab-pane fade" id="review">
+                                                <div class="timeline-body">
+                                                          
+                                                        <div class="timeline m-border">
+                                                            <div class="timeline-item border-info" *ngFor = "let app of reviews">
+                                                                <div class="item-content">
+                                                                    <div class="col-md-10">
+                                                                        <p>Name : {{app.PatientName}}</p>
+                                                                        <p>Email : {{app.PatientEmailId}}</p>
+                                                                        <p>Phone : {{app.ReviewText}}</p>
+                                                                   </div>
+                                                                   <div class="col-md-2">
+                                                                            <button (click) ="ApproveReview(app)"> Approve </button>
+                                                                            <button (click) ="RemoveReview(app)"> Delete </button>
+                                                                   </div>
+                                                                </div>
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                          </div>
+                                    </div>
+                    </div>
+                    <div class="body" *ngIf="!usrData" style="min-height : 300px; padding-top:110px; text-align : center">
+                            <h3>Please select user</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 

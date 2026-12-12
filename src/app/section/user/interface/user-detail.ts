@@ -1,0 +1,23 @@
+export interface IUserDetail {
+    UserId : number,
+    UserName : string,
+    UserPassword : string,
+    UserRePassword : string,
+    UserRole : string,
+    UserRoleId : number,
+    FirstName : string,
+    LastName : string,
+    Gender : string,
+    ContactNo : number,
+    UserAddress : string,
+    Email : string,
+    ImagePath : string,
+    FacebookProfile: string,
+    LinkedInProfile: string,
+    UserType: string,
+    SpecializationId : number,
+    SpecializationText : string,
+    Type : string,
+    OrganizationId : number,
+    OrganizationName : string
+}

@@ -1,0 +1,8 @@
+<div *ngIf='show' class='info-detail'>
+    <div class='close text-right' (click)='closeDetail($event)'>
+        <i class='zmdi zmdi-close' style="color: black;"></i>
+    </div>
+    <div>
+        <p *ngFor="let item of details"> {{item.TaskName}}&nbsp; {{item.Time}}</p>
+    </div>
+</div>

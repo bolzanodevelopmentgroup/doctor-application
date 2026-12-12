@@ -1,0 +1,50 @@
+#calendar {
+		max-width: 100%;
+		margin: 0 auto;
+	}
+#external-events ul{
+	list-style: none;
+    display: table-cell;
+}
+#external-events ul li{
+ cursor: pointer;
+}
+
+
+.search-result {
+    position: absolute;
+    left: 15px;
+    top: 70px;
+    width: 250px;
+    max-height: 150px;
+    border: 1px #929292 solid;
+    background-color: white;
+    z-index: 999;
+}
+
+.search-result ul {
+    margin: 0;
+    padding: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.search-result ul li {
+    list-style: none;
+    width: 250px;
+    line-height: 20px;
+    padding-left: 10px;
+}
+
+.search-result ul li a {
+    color: #434343;
+}
+
+.search-result-open {
+    display: block;
+}
+
+.search-result-close {
+    display: none;
+}

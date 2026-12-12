@@ -1,0 +1,40 @@
+
+<div class="container">
+    <div class="card-top"><img src="../../../assets/images/logo.jpg"/></div>
+    <div class="card">
+        <h1 class="title"><span>PMS</span>Login <span class="msg">Sign in to start your session</span></h1>
+        <div class="col-md-12">
+            <form id="sign_in" (submit)="login()">
+                
+                <div class="input-group"> <span class="input-group-addon"> <i class="zmdi zmdi-account"></i> </span>
+                    <div class="form-line">
+                        <input   [(ngModel)]="user.email" id="email" 
+                            type="text" class="form-control" id="username" name="username" placeholder="Username" required autofocus>
+                    </div>
+                </div>
+                <div class="input-group"> <span class="input-group-addon"> <i class="zmdi zmdi-lock"></i> </span>
+                    <div class="form-line">
+                        <input [(ngModel)]="user.password" id="password" 
+                            type="password"  class="form-control" id="password" name="password" placeholder="Password" required>
+                    </div>
+                </div>
+                 <div class="input-group login-error">
+                      <span class="input-group-addon" *ngIf="errorMsg !== ''" style="color:#f15f79; white-space : pre-wrap;width: 100%;"> {{errorMsg}} </span>
+                     <app-loader [loading]="loading"></app-loader>
+                </div>
+                <div>
+                    <div class="">
+                        <input type="checkbox" name="rememberme" id="rememberme" class="filled-in chk-col-pink">
+                        <label for="rememberme">Remember Me</label>
+                    </div>
+                    <div class="text-center">
+                        <input type="submit" id="signin" value="SIGN IN" class="btn btn-raised waves-effect g-bg-cyan"/>
+                        <a href="sign-up.html" class="btn btn-raised waves-effect" style="display:none">SIGN UP</a>
+                    </div>
+                    <div class="text-center"> <a [routerLink] = "['/forget']">Forgot Password?</a></div>
+                </div>
+            </form>
+        </div>
+    </div>    
+</div>
+<div class="theme-bg"></div>

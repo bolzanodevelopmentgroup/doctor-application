@@ -1,0 +1,145 @@
+<div class="two-col" style="table-layout:fixed">
+    <div class="content">
+        <div id="calendar" class="fc fc-unthemed fc-ltr">
+            <div class="fc-toolbar fc-header-toolbar">
+                <div class="fc-left">
+                    <div class="fc-button-group">
+                        <button type="button" (click)="getPreviousMonthPage()" class="fc-prev-button fc-button fc-state-default fc-corner-left" aria-label="prev">
+                    <span class="fc-icon fc-icon-left-single-arrow"></span>
+                  </button>
+                        <button type="button" (click)="getNextMonthPage()" class="fc-next-button fc-button fc-state-default fc-corner-right" aria-label="next">
+                    <span class="fc-icon fc-icon-right-single-arrow"></span>
+                  </button>
+                    </div>
+                    <button type="button" (click)="getCurrentMonthPage()" class="fc-today-button fc-button fc-state-default fc-corner-left fc-corner-right">today</button>
+                </div>
+                <div class="fc-right">
+                    <div class="fc-button-group">
+                        <button type="button" (click)="setCalendarType('M')" class="fc-month-button fc-button fc-state-default fc-corner-left " [ngClass]="calendarType==='M'?'fc-state-active' : ''">month</button>
+                        <button type="button" (click)="setCalendarType('W')" class="fc-agendaWeek-button fc-button fc-state-default" [ngClass]="calendarType==='W'?'fc-state-active' : ''">week</button>
+                        <button type="button" (click)="setCalendarType('D')" class="fc-agendaDay-button fc-button fc-state-default" [ngClass]="calendarType==='D'?'fc-state-active' : ''">day</button>
+
+                    </div>
+                </div>
+                <div class="fc-center">
+                    <h2>{{calendarType==='M' ? selectedMonth : calendarType==='W' ? selectedWeekHeader : selectedDayHeader}}</h2>
+                </div>
+                <div class="fc-clear"></div>
+            </div>
+            <div class="fc-view-container">
+                <div class="fc-view fc-month-view fc-basic-view" *ngIf="calendarType==='M'" id="monthCalendar">
+                    <table class="table">
+                        <thead class="fc-head" style="border-top : 1px #ddd solid">
+                            <tr>
+                                <td *ngFor="let item of days" class="fc-head-container fc-widget-header">{{item.day}}</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of dayArray">
+                                <td *ngFor="let day of item" style="height: 80px; ">
+                                    <div>
+                                        <div class="col-md-2">{{day.date}}</div>
+                                        <div class="col-md-10" style="min-height : 80px; ">
+                                            <div class="row" *ngFor="let data of events | event :day.fulldate:day.startTime: day.endTime:false">
+                                                <ng-container *ngFor="let task of data.tasks; let i = index">
+                                                    <span style="cursor:pointer;display:block" *ngIf="i<3" (click)="task.isClicked= !task.isClicked"><span [ngStyle]="{'background-color':task.Color}">&nbsp;</span> <a [routerLink] = "['../../patient/patientprofile', task.TaskId]">{{task.TaskName}}   {{task.Time}}</a>
+                                                        <show-task class="info-box" [detail] = "task" [show] = "task.isClicked" (reset) = "closeInfoBox($event,task)"></show-task>
+  
+                                                     </span>
+
+                                             </ng-container>
+                                                <span style="cursor:pointer;display:block" *ngIf="data.tasks.length>3 && !data.isClicked" (click)="data.isClicked= !data.isClicked">.....</span>
+                                                <show-task-list class="info-box-list" *ngIf="data.tasks.length>3" [details]="data.tasks" [show]="data.isClicked" (resetList)="closeInfoBox($event,data)"></show-task-list>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="fc-view fc-month-view fc-basic-view" *ngIf="calendarType==='W'" id="weekCalendar">
+                    <div class="fc-time-grid">
+                        <div class="fc-slats">
+                            <table class="table">
+                                <thead class="fc-head" style="border-top : 1px #ddd solid">
+                                    <tr>
+                                        <td></td>
+                                        <td *ngFor="let item of weekDays" class="fc-head-container fc-widget-header">{{item.day}}</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of dayArray" [ngClass]="'fc-minor'">
+                                        <td>{{item.time}}</td>
+                                        <td *ngFor="let day of item.days" style="height: 40px; "  [ngClass]="(schedule | event :day.fulldate:day.startTime: day.endTime:true:false) === false ? 'fc-axis fc-time fc-widget-content' : 'fc-axis fc-time fc-widget-content grayed' ">
+                                            <div (click) ="bookAppointment(item.time,day.fulldate,day.startTime,day.endTime )" style="cursor:pointer">
+                                                <div class="col-md-2"></div>
+                                                <div class="col-md-10" style="min-height : 40px; ">
+                                                    <div class="row" *ngFor="let data of events | event :day.fulldate:day.startTime: day.endTime:false:false" >
+                                                        <ng-container *ngFor="let task of data.tasks; let i = index">
+                                                            <span style="cursor:pointer;display:block;text-align: left;" *ngIf="i<3" (click)="task.isClicked= !task.isClicked"><span [ngStyle]="{'background-color':task.Color}">&nbsp;</span><a [routerLink] = "['../../patient/patientprofile', task.TaskId]">{{task.TaskName}}</a>  
+                                      <show-task class="info-box" [detail] = "task" [show] = "task.isClicked" (reset) = "closeInfoBox($event,task)"></show-task>
+  
+                                    </span>
+
+                                                        </ng-container>
+                                                        <span style="cursor:pointer;display:block" *ngIf="data.tasks.length>3 && !data.isClicked" (click)="data.isClicked= !data.isClicked">.....
+                                    </span>
+                                                        <show-task-list class="info-box-list" *ngIf="data.tasks.length>3" [details]="data.tasks" [show]="data.isClicked" (resetList)="closeInfoBox($event,data)"></show-task-list>
+                                                       
+
+                                                    </div>
+                                                       
+                                                      
+                                                    
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-view fc-month-view fc-basic-view" *ngIf="calendarType==='D'" id="dayCalendar">
+                    <div class="fc-time-grid">
+                        <div class="fc-slats">
+                            <table class="table">
+                                <thead class="fc-head" style="border-top : 1px #ddd solid">
+                                    <tr>
+                                        <td style="width :120px"></td>
+                                        <td *ngFor="let item of displayDays" class="fc-head-container fc-widget-header text-center">{{item.day}}</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of dayArray" [ngClass]="item.time=='12:00 AM' || item.time=='12:30 AM' ||item.time=='01:00 AM' ||item.time=='01:30 AM' ||item.time=='02:00 AM' ||item.time=='02:30 AM' ||item.time=='03:00 AM' ||item.time=='03:30 AM' ||item.time=='04:00 AM' ||item.time=='04:30 AM' ||item.time=='04:30 AM' ||item.time=='05:00 AM' ||item.time=='05:30 AM' ||item.time=='06:00 AM' ||item.time=='06:30 AM' ||item.time=='07:00 AM' ||item.time=='07:30 AM'||item.time=='08:00 AM' ||item.time=='08:30 AM'   ? 'hide-time' :item.isHalf ? 'fc-minor':''">
+                                        <td>{{item.time}}</td>
+                                        <td *ngFor="let day of item.days" style="height: 40px; "  [ngClass]="(schedule | event :day.fulldate:day.startTime: day.endTime:true:false) === false ? 'fc-axis fc-time fc-widget-content' : 'fc-axis fc-time fc-widget-content grayed' ">
+                                            <div style="cursor:pointer" (click) ="bookAppointment(item.time,day.fulldate,day.startTime,day.endTime )" >
+                                                <div class="col-md-2"></div>
+                                                <div class="col-md-10 text-left" style="min-height : 40px;  ">
+                                                    <div class="row" *ngFor="let data of events | event :day.fulldate:day.startTime: day.endTime:false:false">
+                                                       
+                                                            <span *ngFor="let task of data.tasks; let i = index" style="cursor:pointer; margin-right : 20px;text-align: left;"   (click)="task.isClicked= !task.isClicked"><span [ngStyle]="{'background-color':task.Color}">&nbsp;</span><a [routerLink] = "['../../patient/patientprofile', task.TaskId]">{{task.TaskName}}</a>  
+                                      
+                                    </span>
+                                     
+                                                        
+                                                        
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

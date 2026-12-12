@@ -1,0 +1,57 @@
+
+<page size="A4" *ngIf="usrData">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tbody>
+  <tr><td colspan="2" style="height:230px;border-bottom:0px solid #000;">&nbsp;</td></tr>
+  <tr><td width="200" style="border-right:0px solid #000;vertical-align:top">&nbsp;</td>
+  <td valign="top">
+      <table width="95%" border="0" cellspacing="5" cellpadding="5" align="right">
+      <tr>
+      <td valign="top"><strong>Patient Name:</strong></td>
+      <td valign="top"><strong>{{usrData.PatientFirstName}} {{usrData.PatientLastName}}  {{usrData.PatientAge}}/{{usrData.PatientGender}}</strong></td>
+      <td valign="top"><strong>Patient ID:</strong></td>
+      <td valign="top"><strong>{{usrData.Patient_PIN}}</strong></td>
+      <td *ngIf="prescriptionList && prescriptionList.length>0" valign="top"><strong>Appt Date:</strong></td>
+      <td *ngIf="prescriptionList && prescriptionList.length>0 " valign="top"><strong>{{prescriptionList[0].AppointmentDay}}  {{prescriptionList[0].AppointmentTime}}</strong></td>
+      </tr>
+    </table>
+  
+  </td></tr>
+ 
+</tbody>
+</table>
+  <div style="float:right;width:350px;margin:0; padding:0" > 
+    <table border="0" cellspacing="0" cellpadding="0" width="100%">
+        <tr>
+            <td colspan="4">
+              <h5>Investigation:</h5>
+              <p *ngFor="let ins of clinical" style="margin: 0 !important">
+                {{ins.Investigation}}
+              </p>
+            </td>
+          </tr>
+       
+       
+    </table>
+</div>
+<div class="clearfix"></div>
+<div style="float:right;width:350px;" > 
+    <strong>Prescription Details</strong>
+    
+      <table *ngIf="prescriptionList !== null && prescriptionList.length>0">
+      <tr>
+        <th width="calc(100% - 350px)">&nbsp;</th> <th width="110">Drug</th><th width="90">Strength</th><th width="150"> Instruction</th>
+      </tr>
+      <tr *ngFor="let bt of prescriptionList[0].PrescriptionList; let i=index" style="border-top:0px solid #ddd">
+      <td width="calc(100% - 350px)">&nbsp;</td> <td width="110">{{i + 1}}- {{bt.DrugsName}}</td><td width="90">{{bt.DrugStrength}}</td><td width="150">{{bt.DrugInstruction}}</td>
+      </tr>
+      <tfoot>
+        <tr><td style="height: 150px;">&nbsp;</td></tr>
+      </tfoot>
+
+    </table>
+ 
+ </div>
+  
+ 
+  </page>

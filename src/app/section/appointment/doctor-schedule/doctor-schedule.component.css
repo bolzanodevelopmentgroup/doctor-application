@@ -1,0 +1,24 @@
+.doc-list {
+    line-height : 30px;
+    cursor : pointer;
+    vertical-align:middle;
+    padding : 0 5px
+}
+.outList {
+    background-color:  #ffffff;
+    color : #444
+}
+.hoverList {
+    background-color:  #09b9ac;
+    color : #fff
+}
+.fc-day-grid-container {
+    height : 336px !important;
+    overflow-y: hidden !important;
+}
+.fc-day-top {
+    cursor: pointer;
+}
+.mydp, .mydp .headertodaybtn {
+    border : 1px solid #ccc !important;
+} 

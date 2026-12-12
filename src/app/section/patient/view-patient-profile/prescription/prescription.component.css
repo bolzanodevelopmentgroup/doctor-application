@@ -1,0 +1,41 @@
+#master {
+    min-height : 600px;
+     max-height : 700px;
+      overflow-y:auto; 
+      border : 1px #999 solid;
+      border-radius : 5px;
+      padding:0 !important;
+      margin:0 !important;
+      padding-top : 10px;
+}
+#master ul {
+    list-style: none;
+    margin: 3px 0 0 0;
+    padding: 0
+}
+#master ul li {
+  line-height:   25px;
+  padding : 5px 15px;
+  cursor:pointer;
+  border-bottom: 1px #999 solid;
+}
+#master ul li:hover {
+    color: white;
+    background-color:  #09b9ac;
+}
+#master ul li:out {
+    color: #444;
+    background-color:  #fff;
+}
+
+textarea, input, select{
+    border-bottom: 1px #999 solid !important;
+}
+
+.custom-file-upload {
+    border: 1px solid #ccc;
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+    width:100%
+}

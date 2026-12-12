@@ -1,0 +1,109 @@
+<div class="row clearfix" style="margin-top: -30px;"> 
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="body">
+            <div class="tcol col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-top : 5px"> 
+                <!-- left side header-->
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4" style="padding : 5px 0 5px 0">
+                        <select class="form-control"   name="cl" id="cl"  [(ngModel)]="appdata">
+                                <option value="null">--Select Appointment--</option>
+                                <option *ngFor="let cl of appointments" value="{{cl.AppointmentId}}">{{cl.AppointmentDay}} {{cl.AppointmentTime}}</option>
+                            </select>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 bg-white text-right">
+                    <button style="margin-top: 8px;" *ngIf="!isAdd" type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" (click) = "isAdd = true" > <i class="zmdi zmdi-plus"></i> Add</button>
+                    <div *ngIf="isAdd" type="button" style = "height : 52px" data-toggle="modal"  >&nbsp;</div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6" style="padding : 29px 0 5px 0">
+                        <app-loader-data [loading]="Aloading"  ></app-loader-data>
+                        <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                        <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                </div>
+
+            </div>
+                <div class="row clearfix">
+                    <div *ngIf="isAdd || isEdit" class="col-xs-4 ol-sm-4 col-md-4 col-lg-4">
+                        <form (submit)="saveVitalSign()">
+                            <div class="row clearfix">
+                                <div class="col-sm-12 col-xs-12">
+                                    <div class="form-group" style="margin-top : 0">
+                                        <div class="form-line">
+                                            <input  type="text" id="txtPulse" [(ngModel)] = "vitalData.Pulse"  name="txtPulse" class="form-control" required maxlength="100" placeholder="Pulse">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-xs-12">
+                                    <div class="form-group" style="margin-top : 0">
+                                        <div class="form-line">
+                                            <input  type="text" id="txtTemperature"  [(ngModel)] = "vitalData.Temperature"  name="txtTemperature" class="form-control" required maxlength="100" placeholder="Temperature">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-xs-12">
+                                    <div class="form-group" style="margin-top : 0">
+                                        <div class="form-line">
+                                            <input  type="text" id="txtBloodPressure" [(ngModel)] = "vitalData.BloodPressure" name="txtBloodPressure" class="form-control" required maxlength="100" placeholder="BloodPressure">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-xs-12">
+                                    <div class="form-group" style="margin-top : 0">
+                                        <div class="form-line">
+                                            <input  type="text" id="txtPatientWeight" [(ngModel)] = "vitalData.PatientWeight" name="txtPatientWeight" class="form-control" required maxlength="100" placeholder="PatientWeight">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-xs-12">
+                                    <div class="form-group" style="margin-top : 0">
+                                        <div class="form-line">
+                                            <input  type="text" id="txtRespiratoryRate" [(ngModel)] = "vitalData.RespiratoryRate" name="txtRespiratoryRate" class="form-control" required maxlength="100" placeholder="RespiratoryRate">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>  
+                            <div class="row clearfix">
+                                <div class="col-xs-12">
+                                    <button type="submit" class="btn btn-raised g-bg-cyan">Submit</button>
+                                    <button type="button" class="btn btn-raised" (click) = "isAdd = false; cancelOperation()">Cancel</button>
+                                </div>
+                            </div>
+                       </form>
+                    </div>
+                    <div  [ngClass] ="isAdd || isEdit ?'col-xs-8 ol-sm-8 col-md-8 col-lg-8'  :'col-xs-12 ol-sm-12 col-md-12 col-lg-12'" >
+                        <div class="panel-group" id="accordion_10" role="tablist" aria-multiselectable="true">
+                            <div class="panel panel-col-blue-grey" *ngFor="let vital of vitalList">
+                                <div class="panel-heading" role="tab" id="heading{{vital.VitalSignId}}_10">
+                                    <h4 class="panel-title "> <a role="button" data-toggle="collapse" data-parent="#accordion_10" href="#collapse{{vital.VitalSignId}}_10" aria-expanded="true" class="col-md-10" > {{vital.AppointmentDay}}  {{vital.AppointmentTime}}</a>  <a style="display:inline-block;"><i (click) ="editVital(vital)" class="zmdi zmdi-edit"></i></a>  <a style="display:inline-block;" ><i class="zmdi zmdi-delete"  (click) = "deleteVital(vital)" ></i></a>
+                                    </h4>
+                                  </div>
+                                <div id="collapse{{vital.VitalSignId}}_10" class="panel-collapse collapse in" role="tabpanel" >
+                                    <div class="panel-body">
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12"> 
+                                                    <strong>Pulse: </strong>
+                                                    <span style="margin-left : 5px">{{vital.Pulse}}</span> <br/>
+                                                    <strong>Temperature: </strong>
+                                                    <span style="margin-left : 5px">{{vital.Temperature}}</span>  <br/>
+                                                    <strong>BloodPressure : </strong>
+                                                    <span style="margin-left : 5px">{{vital.BloodPressure}}</span>
+                                                                                                
+                                                    
+                                            </div>  
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12"> 
+                                                    <strong>PatientWeight: </strong>
+                                                    <span style="margin-left : 5px">{{vital.PatientWeight}}</span><br/>
+                                                    <strong>RespiratoryRate: </strong>
+                                                    <span style="margin-left : 5px">{{vital.RespiratoryRate}}</span>
+                                                  
+                                                    
+                                            </div>  
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-col-blue-grey text-center" *ngIf="vitalList.length==0">
+                                <h3 style="margin : 200px 0 200px 0">Records Not found</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>  

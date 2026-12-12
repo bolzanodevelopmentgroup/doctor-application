@@ -1,0 +1,105 @@
+<div class="container-fluid">
+    <div class="block-header">
+        <h2>Book Appointment</h2>
+        <small class="text-muted"></small>
+    </div>
+    <div class="row clearfix">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="card">
+                <div class="header">
+                    <h2 style="width : 50%; display:inline-block">Book Appointment</h2>
+                    <div *ngIf="Userloading" style="display:inline-block" class="text-center">
+                        <img src="../../../../assets/images/loading.gif" width="30px" height="30px" />
+                    </div>
+                    <span *ngIf="isSuccessMessage" style="color : green;display:inline-block ">{{message}}</span>
+                    <span *ngIf="isErrorMessage" style="color : red; display:inline-block">{{message}}</span>
+                </div>
+                <div class="body">
+                    <form (submit)="saveAppointment()" name="addApp" validate autocomplete="off">
+                        <div class="row clearfix">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <select class="form-control" (change)="showClinic()" name="user" id="user" [(ngModel)]="appointment.AppointmentDoctorId" required>
+                                            <option value="null">--Select Doctor--</option>
+                                            <option *ngFor="let usr of Users" value="{{usr.UserId}}">{{usr.Type}} {{usr.FirstName}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <select class="form-control" name="cl" id="cl" (change)="getScheduleForDay()" [(ngModel)]="appointment.AppointmentClinicId" required>
+                                            <option value="null">--Select Clinic--</option>
+                                            <option *ngFor="let cl of clinics" value="{{cl.AssociateClinicId}}">{{cl.AssociateClinicName}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row clearfix">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <my-date-picker name="mydate" (dateChanged)="onDateChanged($event)" [options]="myDatePickerOptions" [(ngModel)]="appDate" required></my-date-picker>
+                                        <div *ngIf="schedulrloading" style="position: absolute; right: 0; top: 25px;" class="text-center">
+                                            <img src="../../../../assets/images/loading.gif" width="30px" height="30px" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <select class="form-control" name="slot" id="slot" [(ngModel)]="appointment.AppointmentSlotId" required>
+                                            <option value="null">--Select Timeslot--</option>
+                                            <option *ngFor="let cl of schedules"  value="{{cl.AppointmentSlotId}}">{{cl.AppointmentTime}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row clearfix">
+                            <div class="col-md-6" (click)="setDefault($event)">
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input class="form-control" autocomplete="off" placeholder="Patient Name" name="patientName" type="text" [(ngModel)]="patientName" (keyup)="searchClient(patientName)" (mouseup)="searchClient(patientName)" />
+
+                                    </div>
+                                </div>
+                                <div id="search-result" class="search-result" [ngClass]="flag? 'search-result-open' : 'search-result-close'">
+                                    <ul>
+                                         <li>
+                                                    <a (click)="onselectClient(null)" style="border-bottom: 1px solid #929292; padding: 5px">Add New Patient</a>
+                                          </li>
+                                        <li *ngFor="let cl of patientList" style="border-bottom: 1px solid #929292; padding: 5px">
+                                            <a (click)="onselectClient(cl)">{{cl.PatientFirstName}} {{cl.PatientLastName}}-{{cl.Patient_PIN}}-{{cl.PatientPrimaryMobNo}} </a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6 ">
+                                <div class="form-group ">
+                                    <div class="form-line ">
+                                        <select class="form-control " name="srv " id="srv " [(ngModel)]="appointment.AppointmentServiceId " required>
+                                            <option value="null">--Select Service--</option>
+                                            <option *ngFor="let cl of services "  value="{{cl.ServiceId}} ">{{cl.ServiceName}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 ">
+                                <button type="submit" data-dismiss="modal" name="btnSubmit " id="btnSubmit " class="btn btn-raised g-bg-cyan " [disabled]="Userloading">Submit</button>
+                                <button type="button" data-dismiss="modal" class="btn btn-raised " (click)="clear()">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

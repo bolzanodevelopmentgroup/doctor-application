@@ -1,0 +1,63 @@
+ <div class="container-fluid" style="min-height : 700px">
+        <div class="block-header">
+                <div class="row clearfix">
+                <h2 class="col-md-2">
+                        All Patients
+                </h2>
+                <div class="col-md-3 text-center" >
+                        <input (keyup) = "searchPatient()" [(ngModel)] = "search.text"  style="border-bottom:1px #434343 solid" name="username" type="text" class="form-control" placeholder="Search Patient" required>
+                </div>
+                <div class="col-md-6 text-center" style="font-size:14px;word-wrap:break-word;" >
+                        <a [ngClass]="filterText === 'All' ? 'selectedColor' : 'defaultColor' " style="padding : 0 5px 0 0;" (click) = "filterByAlphabet('All')">All</a>
+                   <a [ngClass]="filterText === text ? 'selectedColor' : 'defaultColor' "  *ngFor="let text of searchAlphabets;" (click) = "filterByAlphabet(text)" style="padding : 0 5px 0 5px;">{{text}}</a>
+                   
+                </div>
+                <div class="col-md-1"><app-loader-data [loading]="loading"></app-loader-data></div>
+                </div>
+        </div>
+        
+        <div class="row clearfix">
+                <ng-container *ngFor="let usr of Patients;let i = index;">
+            <div class="col-md-4 col-sm-6 col-xs-12" >
+                <div class="card all-patients">
+                    <div class="body">
+                        <div class="row">
+                            <div class="col-md-4 col-sm-4 text-center m-b-0">
+                                <a [routerLink] = "['../../patient/patientprofile', usr.PatientId]" class="p-profile-pix"><img src="{{usr.ProfilePicPath=='' ?  usr.PatientGender=='Female' ?'assets/images/female.gif': 'assets/images/male.gif' : usr.ProfilePicPath}}" alt="user" class="img-circle img-responsive" ></a>
+                            </div>  
+                            <div class="col-md-8 col-sm-8 m-b-0">
+                                <h5 class="m-b-0">{{usr.PatientFirstName}} {{usr.PatientLastName}}
+                                    <a class="edit" (click) = "editPatient(usr)" title="Edit Patient" style="margin-left : 2px" alt="Edit" data-toggle="modal" data-target="#editModal"><i class="zmdi zmdi-edit"></i></a>
+                                    <a class="edit" *ngIf="user !== null && user.UserRoleId <2" (click) = "deletePatient(usr)" title="Delete Patient"  style="margin-left : 2px"  alt="Delete"><i class="zmdi zmdi-delete"></i></a>
+                                    <a  class="edit" data-toggle="modal" data-target="#appointmentModal" (click) = "bookAppointment(usr)" title="Book Appointment" style="margin-left : 2px;display:none" alt="Book Appointment"><i class="zmdi zmdi-calendar-check"></i></a>
+                                    <a class="edit" [routerLink] = "['../../patient/patientprofile', usr.PatientId]" title="Show Profile" style="margin-left : 2px" alt="Show Profile"><i class="zmdi zmdi-account"></i></a>
+                                    <a class="edit" data-toggle="modal" data-target="#historyModal" (click) = "showMedicalHistory(usr)" title="Add Medical History" style="margin-left : 2px; position:relative" alt="Add Medical History"><i class="material-icons medicalHistory" style="z-index:9">history</i><i class="material-icons medicalPlus" style="z-index:10">add</i></a>
+                                   
+                                </h5>
+                                <small *ngIf="usr.Patient_PIN">{{usr.Patient_PIN}}</small><br>
+                                <small *ngIf="usr.PatientEmailAddress">{{usr.PatientEmailAddress}}</small><br>
+                                <small *ngIf="usr.MedicalHistoryText">{{usr.MedicalHistoryText}}</small>
+                                <address class="m-t-10 m-b-0">
+                                        {{usr.PatientLocality?usr.PatientLocality + ',' : ''}} {{usr.PatientStreetAddress?usr.PatientStreetAddress + ',' : ''}} {{usr.PatientCity}} {{usr.PatientCity}} {{usr.PatientPinCode}}<br><br>
+                                    <abbr title="Phone">P:</abbr> {{usr.PatientPrimaryMobNo}}
+                                </address>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix" *ngIf="(i+1) % 3 == 0"></div>
+            </ng-container>
+
+             <div *ngIf ="Patients !==undefined && Patients.length===0" style="padding-top : 150px;" class="text-center">
+                    <h4>No record Found</h4>
+
+             </div>
+        </div>
+    </div>
+
+    
+
+
+ 
+  

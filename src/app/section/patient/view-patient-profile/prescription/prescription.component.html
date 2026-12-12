@@ -1,0 +1,158 @@
+<div class="row clearfix" style="margin-top: -30px;"> 
+  <div class="col-md-12">
+      <div class="body">
+          <div class="row clearfix" style="padding-top : 5px"> 
+              <!-- left side header-->
+              <div class="col-md-4" style="padding : 5px 0 5px 0">
+                      <select class="form-control"   name="cl" id="cl"  [(ngModel)]="appdata">
+                              <option value="null">--Select Appointment--</option>
+                              <option *ngFor="let cl of appointments" value="{{cl.AppointmentId}}">{{cl.AppointmentDay}} {{cl.AppointmentTime}}</option>
+                          </select>
+              </div>
+              <div class="col-md-2 bg-white text-right">
+                  <button style="margin-top: 8px;" *ngIf="!isAdd && !isEdit" type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" (click) = "isAdd = true;" > <i class="zmdi zmdi-plus"></i> Add</button>
+                  <div *ngIf="isAdd" type="button" style = "height : 52px" data-toggle="modal"  >&nbsp;</div>
+              </div>
+              <div class="col-md-6 text-right" style="padding : 29px 0 5px 0">
+                      <app-loader-data [loading]="Aloading"  ></app-loader-data>
+                      <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                      <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+              </div>
+
+          </div>
+              <div class="row clearfix">
+                  <div *ngIf="isAdd || isEdit" class="col-md-9">
+                      <form (submit)="saveClinicalNotes()">
+                          <div class="row clearfix">
+                              <div class="col-md-12">
+                                  <button type="submit" class="btn btn-raised g-bg-cyan">Submit</button>
+                                  <button type="button" class="btn btn-raised" (click) = "isAdd = false; cancelOperation()">Cancel</button>
+                              </div>
+                          </div>
+                         
+                          <div class="row clearfix" style="max-height : 800px; overflow-y: auto">
+                              
+                              <div class="col-md-12">
+                                  <h5>Prescription</h5>
+
+                                <div class="form-group" style="margin-top : 0" *ngFor="let item of prescription; let i = index; ">
+                                  <div class="row clearfix">
+                                    <div class="col-md-4">
+                                        <input  id="txtdrug{{i}}" [(ngModel)] = "item.DrugsName"  name="txtdrug{{i}}" class="form-control"   maxlength="100" placeholder="Drug Name"  />
+                                    </div>
+                                    <div class="col-md-3">
+                                      <input  id="txtstrenth{{i}}" [(ngModel)] = "item.DrugStrength"  name="txtstrenth{{i}}" class="form-control"   maxlength="20" placeholder="Stength"  />
+                                    </div>
+                                   
+                                      <div class="col-md-2">
+                                          <input type="number"  id="duration{{i}}" [(ngModel)] = "item.DrugDuration"  name="duration{{i}}" class="form-control"   maxlength="4" placeholder="Duration"  />
+                                          
+                                      </div>
+                                      <div class="col-md-3">
+                                          <select class="form-control" id="range{{i}}" name="range{{i}}"  [(ngModel)] = "item.DrugRange">
+                                              <option value="Day">Day</option>
+                                              <option value="Week">Week</option>
+                                              <option value="Month">Month</option>    
+                                           </select>
+                                        </div>
+                                      
+                                   
+                                  
+                                  </div>
+                                  <div class="row clearfix">
+                                      <div class="col-md-3"> <input type="number"  id="time1{{i}}" [(ngModel)] = "item.DrugTime1"  name="time1{{i}}" class="form-control"   maxlength="4" placeholder="Morning"  />
+                                      </div>
+                                      <div class="col-md-3"> <input type="number"  id="time2{{i}}" [(ngModel)] = "item.DrugTime2"  name="time2{{i}}" class="form-control"   maxlength="4" placeholder="Noon"  />
+                                      </div>
+                                      <div class="col-md-3"> <input type="number"  id="time3{{i}}" [(ngModel)] = "item.DrugTime3"  name="time3{{i}}" class="form-control"   maxlength="4" placeholder="Night"  />
+                                      </div>
+                                  </div>
+                                  <div class="row clearfix">
+                                  <div class="col-md-10 col-sm-10 col-xs-10">
+                                      <textarea  id="txtNotes{{i}}" [(ngModel)] = "item.DrugInstruction"  name="txtNotes{{i}}" class="form-control"   maxlength="100" placeholder="Note"></textarea>
+                                  </div>
+                                  <div class="col-md-1 col-sm-1 col-xs-1" style="padding-top: 8px;">
+                                    <i class="zmdi zmdi-plus" (click) ="addPrescription()" style="cursor:pointer"></i><i   class="zmdi zmdi-close" (click) ="removePrescription(i)" style="cursor:pointer"></i>
+                                  </div>
+                                  </div>
+                              </div>
+                              </div>
+                               
+                          </div>  
+                          
+                     </form>
+                  </div>
+                 
+                  <div *ngIf="isAdd || isEdit" class="col-md-3">
+                        <div class="row" style="margin-bottom : 30px">
+                                <div class="col-md-10 col-xs-10 col-sm-10" *ngIf="!isMasterAdd">
+                                     <input type="text"  [(ngModel)] = "searchOption" placeholder="Search Drug" name="search">
+                                </div>
+                                <div class="col-md-2 col-sm-2 col-xs-2"  *ngIf="!isMasterAdd">
+                                    <i class="zmdi zmdi-plus" (click) ="isMasterAdd = true; masterText = '';drugStrength ='';drugNote ='';" style="cursor:pointer" title="Add  Drug"></i>
+                                </div>
+                                <div class="col-md-12" *ngIf="isMasterAdd">
+                                        <input type="text"  [(ngModel)] = "masterText" placeholder="Drug" name="search">
+                                        <input type="text" style="margin-top: 10px;"  [(ngModel)] = "drugStrength" placeholder = "Drug Strength">
+                                        <input type="text" style="margin-top: 10px;"   [(ngModel)] = "drugNote" placeholder = "Drug Note">
+                                   </div>
+                                   
+                               
+                                <div class="clearfix"></div> 
+                                <div class="col-md-12"  *ngIf="isMasterAdd">
+                                        <i [ngClass]="Aloading ? 'zmdi zmdi-save disabled' : 'zmdi zmdi-save'"  (click) ="saveMaster()" style="cursor:pointer" title="Save Drug"></i>
+                                        &nbsp;
+                                        <i [ngClass]="Aloading ? 'zmdi zmdi-close disabled' : 'zmdi zmdi-close'" (click) ="isMasterAdd = false;drugStrength ='';drugNote ='';masterText=''" style="cursor:pointer" title="Cancel Drug"></i>
+                                </div>
+                                <div class="clearfix"></div> 
+                                <div  class="col-md-12" style="padding-top : 20px">
+                                    <app-loader-data [loading]="drugloading"  ></app-loader-data>
+                                       <span *ngIf="!drugloading && isDrugSuccessMessage" style="color : green">{{message}}</span>
+                                       <span *ngIf="!drugloading && isDrugErrorMessage" style="color : red">{{message}}</span>
+                                   </div>
+                        </div>
+                        <div class="row" >
+                          <div id="master" class="col-md-12">
+                              
+                              <ul>
+                                <li *ngFor="let item of drugsList| filterText : 'DrugsName' : searchOption; let iIndex = index" (click) = "setData(item)"> {{iIndex + 1 }}: {{item.DrugsName}} </li>
+                            </ul>
+                           </div>
+                      </div>
+                  </div>
+                  <div *ngIf="!isAdd && !isEdit" class ="col-md-12" >
+                      <div class="panel-group" id="accordion_10" role="tablist" aria-multiselectable="true">
+                          <div class="panel panel-col-blue-grey" *ngFor="let cl of prescriptionList; let i = index" [attr.data-index]="i">
+                              <div class="panel-heading" role="tab" id="heading_{{i}}">
+                                  <h4 class="panel-title "> <a role="button" data-toggle="collapse" data-parent="#accordion_10" href="#collapse_{{i}}" aria-expanded="true" class="col-md-10" > {{cl.AppointmentDay}}  {{cl.AppointmentTime}}</a>  <a style="display:inline-block;"><i (click) ="editClinicalData(cl.PrescriptionList)" class="zmdi zmdi-edit"></i></a>  <a style="display:inline-block;" *ngIf="user.UserRoleId<2"><i class="zmdi zmdi-delete"  (click) = "deletePrescriptionData(cl)" ></i></a><a style="display:inline-block;"><i class="zmdi zmdi-copy"  (click) = "copyPrescriptionData(cl)" ></i></a>
+                                  </h4>
+                                </div>
+                              <div id="collapse_{{i}}" class="panel-collapse collapse in" role="tabpanel" >
+                                  <div class="panel-body">
+                                          <div style="max-height:150px; overflow-y:auto"> 
+                                                  <div *ngFor="let bt of cl.PrescriptionList; let i=index ">
+                                                    <p>Drugs Name : {{bt.DrugsName}}</p>
+                                                    
+                                                    <p><span style="margin-right : 30px">Drugs Strength : {{bt.DrugStrength}}</span><span style="margin-right : 30px">Duration : {{bt.DrugDuration}}</span><span style="margin-right : 30px">DrugRange : {{bt.DrugRange}}</span></p>
+                                                    
+                                                    <p><span style="margin-right : 30px">Morning : {{bt.DrugTime1}}</span><span style="margin-right : 30px">Noon : {{bt.DrugTime1}}</span><span style="margin-right : 30px">Evening : {{bt.DrugTime1}}</span></p>
+                                                    
+                                                    <p *ngIf="bt.DrugInstruction">Drug Instruction : {{bt.DrugInstruction}}</p>
+                           
+                                                  </div>
+                                               
+                                          
+                                          </div>  
+                                       
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="panel panel-col-blue-grey text-center" *ngIf="prescriptionList.length==0">
+                              <h3 style="margin : 200px 0 200px 0">Records Not found</h3>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+      </div>
+  </div>
+</div>  

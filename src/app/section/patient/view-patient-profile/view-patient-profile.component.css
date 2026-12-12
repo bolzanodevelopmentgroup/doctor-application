@@ -1,0 +1,36 @@
+.doc-list {
+    line-height : 30px;
+    cursor : pointer;
+    vertical-align:middle;
+    padding : 0 5px
+}
+.outList {
+    background-color:  #ffffff;
+    color : #444
+}
+.hoverList {
+    background-color:  #09b9ac;
+    color : #fff
+}
+.medicalPlus {
+    z-index: 10;
+    left: -6px;
+    top: -2px;
+    font-size: 18px !important;
+    position: absolute;
+}
+.medicalHistory {
+    z-index: 9;
+    top: -3px;
+    font-size: 18px !important;
+    position: absolute;
+}
+.selectedColor {
+    color : #f15f79;
+}
+.defaultColor {
+    color : #434343 !important;
+}
+input[type=text] {
+    padding-left : 10px;
+}

@@ -1,0 +1,154 @@
+
+ 
+    <div class="container-fluid">
+      
+      <div class="row clearfix">
+          
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 profile">
+              <div class="card">
+                  <div class="body" *ngIf="usrData"> 
+                          <ul class="nav nav-tabs tab-nav-right" role="tablist">
+                                  <li role="presentation" class="active"><a href="#profile" data-toggle="tab" aria-expanded="false">User Profile</a></li>
+                                  <li role="presentation" class=""><a href="#timelinetab" data-toggle="tab" aria-expanded="true">Today Appointments</a></li>
+                                  <li role="presentation"><a href="#patient" data-toggle="tab" aria-expanded="true">Today Patients</a></li>
+                                 
+                              </ul>
+                              
+                              <div class="tab-content text-left">
+                                      <div role="tabpanel" class="tab-pane fade in active" id="profile">
+                                              <h2 class="card-inside-title">Account Settings   <a title="Edit Profile" [routerLink] = "['../../user/userupdate',usrData.UserId]" style="margin-left:30px"><i class="zmdi zmdi-edit" (click) ="editUser()" class="zmdi zmdi-edit" ></i></a></h2>
+                                              <div class="row clearfix">
+                                                  <div class="col-sm-12">
+                                                      <div class="form-group">
+                                                          <div  >
+                                                               <div class="col-sm-2">User Name </div><div  class="col-sm-1">:</div><div class="col-sm-9">{{usrData.UserName}}</div>
+                                                                  
+                                                          </div>
+                                                      </div>
+                                                      <div class="form-group">
+                                                              <div>
+                                                                   <div class="col-sm-2">Name </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.FirstName}} {{usrData.LastName}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+                                                      <div class="form-group">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Role </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.UserRole}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+
+                                                      <div class="form-group">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Specialization </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.UserSpecialize}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+
+                                                      <div class="form-group">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Phone </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.ContactNo}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+
+                                                      <div class="form-group">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Email </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.Email}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+
+                                                      <div class="form-group" style="display:none">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Facebook Url </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.FacebookProfile}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+
+                                                      <div class="form-group" style="display:none">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Linkedin Url </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.LinkedInProfile}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+
+                                                      <div class="form-group">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Organization </div><div  class="col-sm-1">:</div><div class="col-sm-9"> {{usrData.OrganizationName}}</div>
+                                                                         
+                                                              </div>
+                                                      </div>
+
+                                                      <div class="form-group">
+                                                              <div  >
+                                                                   <div class="col-sm-2">Clinic List </div><div  class="col-sm-1">:</div>
+                                                                   <div class="col-sm-9">
+                                                                        <div *ngFor="let cl of usrData.UserClinic;"> {{cl.AssociateClinicName}}</div>
+                                                                      
+                                                                   </div>   
+                                                                         
+                                                              </div>
+                                                      </div>
+                                                       
+                                                  </div>
+                                              </div>
+                                            
+                                           
+                                      </div>
+                                      <div role="tabpanel" class="tab-pane fade" id="timelinetab">
+                                              <div class="col-md-12" style="position:absolute; z-index:99; margin-top : -95px">
+                                                      <div class="col-md-5"> 
+                                                          <my-date-picker id="copydate" name="mydate" (dateChanged)="onDateChanged($event)" [options]="dtOptions" [(ngModel)]="appDate"  required></my-date-picker>
+                                                     </div>
+                                                     <div class="col-md-5">
+                                                             <select class="form-control"   name="cl" id="cl"  [(ngModel)]="userClinic">
+                                                                 <option value="null">--Select Clinic--</option>
+                                                                 <option *ngFor="let cl of usrData.UserClinic" value="{{cl.AssociateClinicId}}">{{cl.AssociateClinicName}}</option>
+                                                             </select>
+                                                     </div>
+                                                     <div class="col-md-2">
+                                                             <span *ngIf="isSuccessMessage" style="color : green">{{message}}</span>
+                                                             <span *ngIf="isErrorMessage" style="color : red">{{message}}</span>
+                                                             <app-loader-data [loading]="apploading"></app-loader-data>   
+                                                      </div>
+                                                  </div>
+                                          <div id="timeline">      
+                                          <div class="timeline-body">
+                                                  
+                                              <div class="timeline m-border">
+                                                  <div class="timeline-item border-info" *ngFor = "let app of appointments">
+                                                      <div class="item-content">
+                                                          <div class="text-small col-md-12">Time: {{app.AppointmentTime}}<div style="float : right; margin-right :50px; cursor:pointer"><a [routerLink] = "['../../patient/patientprofile', app.AppointmentPatientId]" style="margin-right : 15px"><i class="zmdi zmdi-eye"></i></a> <i  *ngIf="!app.AppointmentIsCancelled" class="zmdi zmdi-close" (click) ="cancelAppointment(app)" alt="Cancel Appointment" ></i></div></div>
+                                                          <p>Name : {{app.AppointmentPatientName}}</p>
+                                                          <p>Email : {{app.AppointmentPatientMail}}</p>
+                                                          <p>Phone : {{app.AppointmentPatientContactNo}}</p>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                         </div>  
+                                      </div>
+                                      <div role="tabpanel" class="tab-pane fade" id="patient">
+                                              <div class="timeline-body">
+                                                      
+                                                  <div class="timeline m-border">
+                                                      <div class="timeline-item border-info" *ngFor = "let app of patientsData">
+                                                          <div class="item-content">
+                                                              <p>Name : {{app.PatientFirstName}} {{app.PatientLastName}}</p>
+                                                              <p>Email : {{app.PatientEmailAddress}}</p>
+                                                              <p>Phone : {{app.PatientPrimaryMobNo}}</p>
+                                                          </div>
+                                                          <hr>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                      </div>
+                                     
+                                  </div>
+                  </div>
+                  
+              </div>
+          </div>
+      </div>
+  </div>

@@ -1,0 +1,42 @@
+body{background:#fff;font-family:'Lato';}
+page{background: white;display:block;margin:0 auto;margin-bottom:0.5cm;box-shadow:0 0 0.5cm rgba(0,0,0,0.5);}
+page[size="A4"]{width:21cm;height:29.7cm}
+page[size="A4"][layout="portrait"]{width:29.7cm;height:21cm}
+@media print
+{
+body, page{margin:0;}
+.noprint {display:none;}}
+@media print {
+    body {
+        display: table;
+        table-layout: fixed;
+        padding-top: 2.5cm;
+        padding-bottom: 2.5cm;
+        height: auto;
+    }
+ }
+@page {
+    size: auto;  /* auto is the initial value */
+    margin: 0mm; /* this affects the margin in the printer settings */
+  }
+  @page :bottom {
+    margin-bottom: 4cm;
+  }
+  html {
+    background-color: #FFFFFF;
+    margin: 0px; /* this affects the margin on the HTML before sending to printer */
+  }
+  body {
+      margin: 0 0 100px 0;
+  }
+   
+td,th {
+    padding:5px;
+}
+header nav, footer {
+    display: none;
+    }
+
+    #footer {
+        display: table-footer-group;
+      } 

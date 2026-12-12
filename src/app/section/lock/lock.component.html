@@ -1,0 +1,41 @@
+
+<div class="container">
+     <div class="card-top"></div>
+    <div class="card locked">
+        <h1 class="title"><span>Swift Hospital</span>Locked</h1>
+        <div class="col-md-5">
+          <div class="thumb">
+            <img class="media-object" src="assets/images/random-avatar7.jpg" alt="">            
+          </div>
+        </div>
+        <div class="col-md-7">
+            <h4 class="media-heading">{{user.email}}</h4>
+        </div>
+          <div class="col-md-12">
+            <form id="sign_in" (submit)="login()">
+                 
+               <div class="input-group"> <span class="input-group-addon"> <i class="zmdi zmdi-lock"></i> </span>
+                    <div class="form-line">
+                        <input [(ngModel)]="user.password" id="password" 
+                            type="password"  class="form-control" id="password" name="password" placeholder="Password" required>
+                    </div>
+                </div>
+                 <div class="input-group login-error">
+                      <span class="input-group-addon" *ngIf="errorMsg !== ''" style="color:#f15f79;"> {{errorMsg}} </span>
+                     <app-loader [loading]="loading"></app-loader>
+                </div>
+                <div>
+                  <div class="row">                    
+                      <div class="col-xs-12 text-center">
+                         <input type="submit" id="signin" value="Login" class="btn btn-raised waves-effect g-bg-cyan"/>
+                      </div>
+                       
+                  </div>
+      
+                   
+                </div>
+            </form>
+        </div>
+    </div>    
+</div>
+<div class="theme-bg"></div>

@@ -1,0 +1,92 @@
+<div class="container-fluid" style="min-height : 750px">
+  <div class="block-header">
+      <h2>Dashboard</h2>
+      <small class="text-muted">Welcome to PMS</small>
+  </div>
+
+  <div class="row clearfix">
+      <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+          <div class="info-box-4 hover-zoom-effect">
+              <div class="icon"> <i class="zmdi zmdi-account col-blue"></i> </div>
+              <div class="content">
+                  <div class="text">Total Reviews</div>
+                  <div class="number" *ngIf="feedbacks">{{feedbacks.length}}</div>
+              </div>
+          </div>
+      </div>
+
+
+  </div>
+
+
+  <div class="row clearfix">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="card">
+              <div class="header">
+                  <h2 style="display: inline-block;">{{type ==1 ? 'Verfied' : type ==0 ? 'Pending' : 'All'}}  Appointments </h2>
+                  <div style="float:right; margin-right: 50px">
+                    <a (click) ="getFeedback(2)" style="cursor:pointer">All</a> | <a (click) ="getFeedback(0)" style="cursor:pointer">Pending</a> | <a style="cursor:pointer" (click) ="getFeedback(1)">Verified </a>
+                   </div>
+              </div>
+              
+              <div class="body">
+                  <div class="table-responsive">
+                      <table class="table table-striped">
+                          <thead>
+                              <tr>
+                                  <th>#</th>
+                                  <th>Patient Name</th>
+                                  <th>Patient Email</th>
+                                  <th>Patient Contact</th>
+                                  <th>Message</th>
+                                  <th>Date</th>
+                                  <th>Rating</th>
+                                  <th>Status</th>
+                                  <th>Action</th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                              <tr *ngFor="let app of feedbacks; let i=index">
+                                  <td>{{i + 1}}</td>
+                                  <td>{{app.PatientName}} </td>
+                                  <td>{{app.PatientEmailId}}</td>
+                                  <td>{{app.PatientContact}}</td>
+                                  <td>{{app.PatientMessage}}</td>
+
+                                  <td><span class="label">{{app.PostedDate}}</span> </td>
+                                  <td>{{app.StarRanking}}</td>  
+                                  <td><span class="label">{{app.Status ==1 ? 'Verfied' : 'Pending'}}</span> </td>    
+                                  <td>
+                                      <a (click) ="EditFeedback(app)" *ngIf="app.Status==0" title="Edit Feedback"><i class="zmdi zmdi-edit"></i></a> &nbsp;
+                                     <a (click) ="deleteFeedback(app.FeedbackId)" title="Delete Feedback"><i class="zmdi zmdi-delete"></i></a> &nbsp;
+                                     <a (click) ="verifyFeedback(app)" *ngIf="app.Status==0" title="Approve Feedback" ><i class="zmdi zmdi-check"></i></a>
+
+                                    
+                                  </td>
+                                
+                                </tr>
+
+
+                          </tbody>
+                      </table>
+                  </div>
+              </div>
+              <div *ngIf="isEdit" style="position: absolute; left:33%; top:0; width: 400px; height : 400px; z-index: 5000 ">
+                <form id="edit">
+                 <div class="col-md-12">
+                    
+                     <textarea [(ngModel)] ="text" name="txt"   style="width: 400px; height:400px"></textarea>
+                 </div>  
+                <div class="col-md-12" style="text-align:right">
+                   <button (click)="saveText()" value="Save" class="btn btn-primary">Save</button> &nbsp;
+                   <button (click)="isEdit = false" value="Cancel" class="btn">Cance</button>
+                </div>
+              </form>
+                </div>
+             
+          </div>
+      </div>
+  </div>
+  
+
+</div>

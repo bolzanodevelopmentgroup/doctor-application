@@ -1,0 +1,72 @@
+<div class="container-fluid">
+    <div class="block-header">
+        <h2>Role</h2>
+    </div>
+    <div class="row clearfix center">
+        <div class="col-md-4">
+          <div class="card">
+              <div class="header">
+                        <h2 style="width : 75%;display : inline-block">{{ isAdd ? 'New' : 'Edit' }} Role </h2>
+                         <div class="text-center" style="width : 20%;display : inline-block">
+                                <app-loader-data [loading]="loading"></app-loader-data>     
+                        </div>
+              </div>
+
+              <div class="body">
+                   <form id="sign_in" (submit)="saveRole()">
+                          <div class="row clearfix">
+                              <div class="col-sm-12 col-xs-12">
+                                  <div class="form-group">
+                                      <div class="form-line">
+                                          <input [(ngModel)] = "srvData.RoleName" type="text" id="txtDescription" name="txtDescription" class="form-control" required maxlength="100" placeholder="Description">
+                                      </div>
+                                  </div>
+                              </div>
+                              
+                          </div>                      
+                          <div class="row clearfix">
+                              <div class="col-xs-12">
+                                  <button type="submit" class="btn btn-raised g-bg-cyan">Submit</button>
+                                  <button type="button" class="btn btn-raised" (click) = "cancelData()">Cancel</button>
+                              </div>
+                          </div>
+                   </form>
+                   <p>{{message}}</p>
+                 </div>
+                    
+              </div>
+        </div>
+         <div class="col-md-8">
+                <div class="card">
+                    <div class="header">
+                        <h2 style="width : 75%;display : inline-block">Role List </h2>
+                         <div class="text-center" style="width : 20%;display : inline-block">
+                                <app-loader-data [loading]="listLoading"></app-loader-data>     
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="table-responsive">
+                          <table class="table table-striped">
+                            <thead>
+                              <tr>
+                                <th>#</th>
+                                <th>Role Name</th>
+                                <th>Action</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let srv of roles;let i=index" style="cursor:pointer">
+                                <td>{{i + 1}}</td>
+                                <td>{{srv.RoleName}} </td>
+                                 <td><a [ngClass]="isAdd ?'activeParent':'disabledParent'"><i class="zmdi zmdi-edit" (click) ="editRole(srv)" [ngClass]="isAdd ? 'zmdi zmdi-edit' : 'zmdi zmdi-edit disabled'" ></i></a> &nbsp; <a [ngClass]="isAdd ?'activeParent':'disabledParent'" *ngIf="user !== null && user.UserRoleId<2"><i class="zmdi zmdi-delete" [ngClass]="isAdd ? 'zmdi zmdi-delete' : 'zmdi zmdi-delete disabled'" (click) = "deletRole(srv)" ></i></a> </td>
+                              </tr>
+                                                           
+                            </tbody>
+                          </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+      
+    </div>
