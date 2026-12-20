@@ -1,4 +1,17 @@
-<div class="container-fluid">
+<div class="patient-form-page">
+    <header class="patient-form-header">
+        <div>
+            <p class="page-eyebrow">Patient registration</p>
+            <h1>Add New Patient</h1>
+            <p>Create a complete patient record for appointments and clinical care.</p>
+        </div>
+        <nav class="patient-form-links">
+            <a [routerLink]="['../../patient/viewpatient']"><i class="zmdi zmdi-accounts"></i> All patients</a>
+            <a [routerLink]="['../../patient/patientprofile']"><i class="zmdi zmdi-account-box"></i> Patient profile</a>
+        </nav>
+    </header>
+
+    <div class="container-fluid patient-form-content">
         <div class="block-header">
                 <h2>Add Patient</h2>
                 <div class="text-center" style="width : 75%;display : inline-block; text-align : right">
@@ -214,4 +227,4 @@
         </div>
       </div>
     </div>
-     
+</div>

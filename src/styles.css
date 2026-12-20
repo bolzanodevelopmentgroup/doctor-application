@@ -576,3 +576,502 @@ perspective effects (not including the modals and the overlay).
    .appt-list a {
 	font-size: 14px !important;
 }
+
+/* Professional shared styling for master configuration pages */
+app-complaint,
+app-diagnose,
+app-investigation,
+app-note,
+app-observation,
+app-procedure,
+app-drugs,
+app-service,
+app-medical-history,
+app-specialize,
+app-timeslot,
+app-role,
+app-organization,
+app-clinic,
+app-action {
+    display: block;
+    min-height: 100%;
+}
+
+app-complaint .container-fluid,
+app-diagnose .container-fluid,
+app-investigation .container-fluid,
+app-note .container-fluid,
+app-observation .container-fluid,
+app-procedure .container-fluid,
+app-drugs .container-fluid,
+app-service .container-fluid,
+app-medical-history .container-fluid,
+app-specialize .container-fluid,
+app-timeslot .container-fluid,
+app-role .container-fluid,
+app-organization .container-fluid,
+app-clinic .container-fluid,
+app-action .container-fluid {
+    min-height: calc(100vh - 140px);
+    box-sizing: border-box;
+    padding: 22px 28px 36px;
+    background: #f3f7f8;
+}
+
+app-complaint .block-header,
+app-diagnose .block-header,
+app-investigation .block-header,
+app-note .block-header,
+app-observation .block-header,
+app-procedure .block-header,
+app-drugs .block-header,
+app-service .block-header,
+app-medical-history .block-header,
+app-specialize .block-header,
+app-timeslot .block-header,
+app-role .block-header,
+app-organization .block-header,
+app-clinic .block-header,
+app-action .block-header {
+    max-width: 1380px;
+    margin: 0 auto 18px;
+    padding: 0;
+}
+
+app-complaint .block-header h2,
+app-diagnose .block-header h2,
+app-investigation .block-header h2,
+app-note .block-header h2,
+app-observation .block-header h2,
+app-procedure .block-header h2,
+app-drugs .block-header h2,
+app-service .block-header h2,
+app-medical-history .block-header h2,
+app-specialize .block-header h2,
+app-timeslot .block-header h2,
+app-role .block-header h2,
+app-organization .block-header h2,
+app-clinic .block-header h2,
+app-action .block-header h2 {
+    margin: 0;
+    color: #183a4a;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+app-complaint .block-header::after,
+app-diagnose .block-header::after,
+app-investigation .block-header::after,
+app-note .block-header::after,
+app-observation .block-header::after,
+app-procedure .block-header::after,
+app-drugs .block-header::after,
+app-service .block-header::after,
+app-medical-history .block-header::after,
+app-specialize .block-header::after,
+app-timeslot .block-header::after,
+app-role .block-header::after,
+app-organization .block-header::after,
+app-clinic .block-header::after,
+app-action .block-header::after {
+    content: 'Manage accurate and consistent master configuration data used across the practice management system.';
+    display: block;
+    margin: 6px 0 0 14px;
+    color: #758992;
+    font-size: 12px;
+}
+
+app-complaint .row.clearfix,
+app-diagnose .row.clearfix,
+app-investigation .row.clearfix,
+app-note .row.clearfix,
+app-observation .row.clearfix,
+app-procedure .row.clearfix,
+app-drugs .row.clearfix,
+app-service .row.clearfix,
+app-medical-history .row.clearfix,
+app-specialize .row.clearfix,
+app-timeslot .row.clearfix,
+app-role .row.clearfix,
+app-organization .row.clearfix,
+app-clinic .row.clearfix,
+app-action .row.clearfix {
+    max-width: 1380px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+app-complaint .card,
+app-diagnose .card,
+app-investigation .card,
+app-note .card,
+app-observation .card,
+app-procedure .card,
+app-drugs .card,
+app-service .card,
+app-medical-history .card,
+app-specialize .card,
+app-timeslot .card,
+app-role .card,
+app-organization .card,
+app-clinic .card,
+app-action .card {
+    overflow: hidden;
+    border: 1px solid #e2eaec;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(39,73,85,.07);
+}
+
+app-complaint .card .header,
+app-diagnose .card .header,
+app-investigation .card .header,
+app-note .card .header,
+app-observation .card .header,
+app-procedure .card .header,
+app-drugs .card .header,
+app-service .card .header,
+app-medical-history .card .header,
+app-specialize .card .header,
+app-timeslot .card .header,
+app-role .card .header,
+app-organization .card .header,
+app-clinic .card .header,
+app-action .card .header {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 14px 18px;
+    border-bottom: 1px solid #edf2f3;
+}
+
+app-complaint .card .header h2,
+app-diagnose .card .header h2,
+app-investigation .card .header h2,
+app-note .card .header h2,
+app-observation .card .header h2,
+app-procedure .card .header h2,
+app-drugs .card .header h2,
+app-service .card .header h2,
+app-medical-history .card .header h2,
+app-specialize .card .header h2,
+app-timeslot .card .header h2,
+app-role .card .header h2,
+app-organization .card .header h2,
+app-clinic .card .header h2,
+app-action .card .header h2 {
+    margin: 0;
+    color: #273f4c;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+app-complaint .card .body,
+app-diagnose .card .body,
+app-investigation .card .body,
+app-note .card .body,
+app-observation .card .body,
+app-procedure .card .body,
+app-drugs .card .body,
+app-service .card .body,
+app-medical-history .card .body,
+app-specialize .card .body,
+app-timeslot .card .body,
+app-role .card .body,
+app-organization .card .body,
+app-clinic .card .body,
+app-action .card .body {
+    padding: 18px;
+}
+
+app-complaint .form-control,
+app-diagnose .form-control,
+app-investigation .form-control,
+app-note .form-control,
+app-observation .form-control,
+app-procedure .form-control,
+app-drugs .form-control,
+app-service .form-control,
+app-medical-history .form-control,
+app-specialize .form-control,
+app-timeslot .form-control,
+app-role .form-control,
+app-organization .form-control,
+app-clinic .form-control,
+app-action .form-control {
+    height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #d7e2e5;
+    border-radius: 8px;
+    background: #fbfdfe;
+    color: #294654;
+    box-shadow: none;
+}
+
+app-complaint .form-control:focus,
+app-diagnose .form-control:focus,
+app-investigation .form-control:focus,
+app-note .form-control:focus,
+app-observation .form-control:focus,
+app-procedure .form-control:focus,
+app-drugs .form-control:focus,
+app-service .form-control:focus,
+app-medical-history .form-control:focus,
+app-specialize .form-control:focus,
+app-timeslot .form-control:focus,
+app-role .form-control:focus,
+app-organization .form-control:focus,
+app-clinic .form-control:focus,
+app-action .form-control:focus {
+    border-color: #0f9488;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(15,148,136,.10);
+}
+
+app-complaint .form-line,
+app-diagnose .form-line,
+app-investigation .form-line,
+app-note .form-line,
+app-observation .form-line,
+app-procedure .form-line,
+app-drugs .form-line,
+app-service .form-line,
+app-medical-history .form-line,
+app-specialize .form-line,
+app-timeslot .form-line,
+app-role .form-line,
+app-organization .form-line,
+app-clinic .form-line,
+app-action .form-line {
+    border: 0;
+}
+
+app-complaint .btn.g-bg-cyan,
+app-diagnose .btn.g-bg-cyan,
+app-investigation .btn.g-bg-cyan,
+app-note .btn.g-bg-cyan,
+app-observation .btn.g-bg-cyan,
+app-procedure .btn.g-bg-cyan,
+app-drugs .btn.g-bg-cyan,
+app-service .btn.g-bg-cyan,
+app-medical-history .btn.g-bg-cyan,
+app-specialize .btn.g-bg-cyan,
+app-timeslot .btn.g-bg-cyan,
+app-role .btn.g-bg-cyan,
+app-organization .btn.g-bg-cyan,
+app-clinic .btn.g-bg-cyan,
+app-action .btn.g-bg-cyan {
+    min-width: 100px;
+    height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: #087f77 !important;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 7px 18px rgba(8,127,119,.16);
+}
+
+app-complaint .btn-raised:not(.g-bg-cyan),
+app-diagnose .btn-raised:not(.g-bg-cyan),
+app-investigation .btn-raised:not(.g-bg-cyan),
+app-note .btn-raised:not(.g-bg-cyan),
+app-observation .btn-raised:not(.g-bg-cyan),
+app-procedure .btn-raised:not(.g-bg-cyan),
+app-drugs .btn-raised:not(.g-bg-cyan),
+app-service .btn-raised:not(.g-bg-cyan),
+app-medical-history .btn-raised:not(.g-bg-cyan),
+app-specialize .btn-raised:not(.g-bg-cyan),
+app-timeslot .btn-raised:not(.g-bg-cyan),
+app-role .btn-raised:not(.g-bg-cyan),
+app-organization .btn-raised:not(.g-bg-cyan),
+app-clinic .btn-raised:not(.g-bg-cyan),
+app-action .btn-raised:not(.g-bg-cyan) {
+    min-width: 100px;
+    height: 42px;
+    border: 1px solid #d8e3e5;
+    border-radius: 8px;
+    background: #fff;
+    color: #607680;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+app-complaint .table,
+app-diagnose .table,
+app-investigation .table,
+app-note .table,
+app-observation .table,
+app-procedure .table,
+app-drugs .table,
+app-service .table,
+app-medical-history .table,
+app-specialize .table,
+app-timeslot .table,
+app-role .table,
+app-organization .table,
+app-clinic .table,
+app-action .table {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+app-complaint .table thead th,
+app-diagnose .table thead th,
+app-investigation .table thead th,
+app-note .table thead th,
+app-observation .table thead th,
+app-procedure .table thead th,
+app-drugs .table thead th,
+app-service .table thead th,
+app-medical-history .table thead th,
+app-specialize .table thead th,
+app-timeslot .table thead th,
+app-role .table thead th,
+app-organization .table thead th,
+app-clinic .table thead th,
+app-action .table thead th {
+    height: 44px;
+    border-bottom: 1px solid #e8eff0;
+    background: #f7fafb;
+    color: #607680;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+app-complaint .table tbody td,
+app-diagnose .table tbody td,
+app-investigation .table tbody td,
+app-note .table tbody td,
+app-observation .table tbody td,
+app-procedure .table tbody td,
+app-drugs .table tbody td,
+app-service .table tbody td,
+app-medical-history .table tbody td,
+app-specialize .table tbody td,
+app-timeslot .table tbody td,
+app-role .table tbody td,
+app-organization .table tbody td,
+app-clinic .table tbody td,
+app-action .table tbody td {
+    height: 48px;
+    border-bottom: 1px solid #edf2f3;
+    color: #536a76;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+app-complaint .table tbody tr:hover,
+app-diagnose .table tbody tr:hover,
+app-investigation .table tbody tr:hover,
+app-note .table tbody tr:hover,
+app-observation .table tbody tr:hover,
+app-procedure .table tbody tr:hover,
+app-drugs .table tbody tr:hover,
+app-service .table tbody tr:hover,
+app-medical-history .table tbody tr:hover,
+app-specialize .table tbody tr:hover,
+app-timeslot .table tbody tr:hover,
+app-role .table tbody tr:hover,
+app-organization .table tbody tr:hover,
+app-clinic .table tbody tr:hover,
+app-action .table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+app-complaint .table-responsive,
+app-diagnose .table-responsive,
+app-investigation .table-responsive,
+app-note .table-responsive,
+app-observation .table-responsive,
+app-procedure .table-responsive,
+app-drugs .table-responsive,
+app-service .table-responsive,
+app-medical-history .table-responsive,
+app-specialize .table-responsive,
+app-timeslot .table-responsive,
+app-role .table-responsive,
+app-organization .table-responsive,
+app-clinic .table-responsive,
+app-action .table-responsive {
+    border: 1px solid #e7edef;
+    border-radius: 9px;
+}
+
+app-complaint .zmdi-edit,
+app-diagnose .zmdi-edit,
+app-investigation .zmdi-edit,
+app-note .zmdi-edit,
+app-observation .zmdi-edit,
+app-procedure .zmdi-edit,
+app-drugs .zmdi-edit,
+app-service .zmdi-edit,
+app-medical-history .zmdi-edit,
+app-specialize .zmdi-edit,
+app-timeslot .zmdi-edit,
+app-role .zmdi-edit,
+app-organization .zmdi-edit,
+app-clinic .zmdi-edit,
+app-action .zmdi-edit {
+    color: #087f77;
+}
+
+app-complaint .zmdi-delete,
+app-diagnose .zmdi-delete,
+app-investigation .zmdi-delete,
+app-note .zmdi-delete,
+app-observation .zmdi-delete,
+app-procedure .zmdi-delete,
+app-drugs .zmdi-delete,
+app-service .zmdi-delete,
+app-medical-history .zmdi-delete,
+app-specialize .zmdi-delete,
+app-timeslot .zmdi-delete,
+app-role .zmdi-delete,
+app-organization .zmdi-delete,
+app-clinic .zmdi-delete,
+app-action .zmdi-delete {
+    color: #b42318;
+}
+
+@media (max-width: 760px) {
+    app-complaint .container-fluid,
+    app-diagnose .container-fluid,
+    app-investigation .container-fluid,
+    app-note .container-fluid,
+    app-observation .container-fluid,
+    app-procedure .container-fluid,
+    app-drugs .container-fluid,
+    app-service .container-fluid,
+    app-medical-history .container-fluid,
+    app-specialize .container-fluid,
+    app-timeslot .container-fluid,
+    app-role .container-fluid,
+    app-organization .container-fluid,
+    app-clinic .container-fluid,
+    app-action .container-fluid {
+        padding: 14px 12px 24px;
+    }
+
+    app-complaint .block-header h2,
+    app-diagnose .block-header h2,
+    app-investigation .block-header h2,
+    app-note .block-header h2,
+    app-observation .block-header h2,
+    app-procedure .block-header h2,
+    app-drugs .block-header h2,
+    app-service .block-header h2,
+    app-medical-history .block-header h2,
+    app-specialize .block-header h2,
+    app-timeslot .block-header h2,
+    app-role .block-header h2,
+    app-organization .block-header h2,
+    app-clinic .block-header h2,
+    app-action .block-header h2 {
+        font-size: 22px;
+    }
+}

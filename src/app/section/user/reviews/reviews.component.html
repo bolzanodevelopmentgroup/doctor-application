@@ -1,92 +1,158 @@
-<div class="container-fluid" style="min-height : 750px">
-  <div class="block-header">
-      <h2>Dashboard</h2>
-      <small class="text-muted">Welcome to PMS</small>
-  </div>
+<div class="reviews-page">
+    <header class="reviews-header">
+        <div>
+            <p class="page-eyebrow">Patient experience</p>
+            <h1>Patient Feedback & Reviews</h1>
+            <p>Review patient comments, approve verified feedback and manage published responses.</p>
+        </div>
+    </header>
 
-  <div class="row clearfix">
-      <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
-          <div class="info-box-4 hover-zoom-effect">
-              <div class="icon"> <i class="zmdi zmdi-account col-blue"></i> </div>
-              <div class="content">
-                  <div class="text">Total Reviews</div>
-                  <div class="number" *ngIf="feedbacks">{{feedbacks.length}}</div>
-              </div>
-          </div>
-      </div>
+    <section class="review-summary-grid" aria-label="Review summary">
+        <article class="summary-card total-card">
+            <div class="summary-icon"><i class="zmdi zmdi-comments"></i></div>
+            <div>
+                <p>Total reviews</p>
+                <strong>{{totalReviews}}</strong>
+                <small>All patient submissions</small>
+            </div>
+        </article>
 
+        <article class="summary-card pending-card">
+            <div class="summary-icon"><i class="zmdi zmdi-time-countdown"></i></div>
+            <div>
+                <p>Pending approval</p>
+                <strong>{{pendingReviews}}</strong>
+                <small>Requires verification</small>
+            </div>
+        </article>
 
-  </div>
+        <article class="summary-card verified-card">
+            <div class="summary-icon"><i class="zmdi zmdi-check-circle-u"></i></div>
+            <div>
+                <p>Verified reviews</p>
+                <strong>{{verifiedReviews}}</strong>
+                <small>Published to patients</small>
+            </div>
+        </article>
+    </section>
 
+    <section class="reviews-panel">
+        <div class="reviews-panel-header">
+            <div>
+                <p>Feedback management</p>
+                <h2>{{type == 1 ? 'Verified Reviews' : type == 0 ? 'Pending Reviews' : 'All Patient Reviews'}}</h2>
+            </div>
 
-  <div class="row clearfix">
-      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-          <div class="card">
-              <div class="header">
-                  <h2 style="display: inline-block;">{{type ==1 ? 'Verfied' : type ==0 ? 'Pending' : 'All'}}  Appointments </h2>
-                  <div style="float:right; margin-right: 50px">
-                    <a (click) ="getFeedback(2)" style="cursor:pointer">All</a> | <a (click) ="getFeedback(0)" style="cursor:pointer">Pending</a> | <a style="cursor:pointer" (click) ="getFeedback(1)">Verified </a>
-                   </div>
-              </div>
-              
-              <div class="body">
-                  <div class="table-responsive">
-                      <table class="table table-striped">
-                          <thead>
-                              <tr>
-                                  <th>#</th>
-                                  <th>Patient Name</th>
-                                  <th>Patient Email</th>
-                                  <th>Patient Contact</th>
-                                  <th>Message</th>
-                                  <th>Date</th>
-                                  <th>Rating</th>
-                                  <th>Status</th>
-                                  <th>Action</th>
-                              </tr>
-                          </thead>
-                          <tbody>
-                              <tr *ngFor="let app of feedbacks; let i=index">
-                                  <td>{{i + 1}}</td>
-                                  <td>{{app.PatientName}} </td>
-                                  <td>{{app.PatientEmailId}}</td>
-                                  <td>{{app.PatientContact}}</td>
-                                  <td>{{app.PatientMessage}}</td>
+            <div class="review-filter" aria-label="Filter reviews">
+                <button type="button" [class.active]="type == 2" (click)="getFeedback(2)">All</button>
+                <button type="button" [class.active]="type == 0" (click)="getFeedback(0)">Pending</button>
+                <button type="button" [class.active]="type == 1" (click)="getFeedback(1)">Verified</button>
+            </div>
+        </div>
 
-                                  <td><span class="label">{{app.PostedDate}}</span> </td>
-                                  <td>{{app.StarRanking}}</td>  
-                                  <td><span class="label">{{app.Status ==1 ? 'Verfied' : 'Pending'}}</span> </td>    
-                                  <td>
-                                      <a (click) ="EditFeedback(app)" *ngIf="app.Status==0" title="Edit Feedback"><i class="zmdi zmdi-edit"></i></a> &nbsp;
-                                     <a (click) ="deleteFeedback(app.FeedbackId)" title="Delete Feedback"><i class="zmdi zmdi-delete"></i></a> &nbsp;
-                                     <a (click) ="verifyFeedback(app)" *ngIf="app.Status==0" title="Approve Feedback" ><i class="zmdi zmdi-check"></i></a>
+        <div class="table-container">
+            <table class="reviews-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Patient</th>
+                        <th>Contact</th>
+                        <th>Feedback</th>
+                        <th>Submitted</th>
+                        <th>Rating</th>
+                        <th>Status</th>
+                        <th class="actions-column">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let app of feedbacks; let i = index">
+                        <td data-label="#">{{i + 1}}</td>
+                        <td data-label="Patient">
+                            <div class="patient-info">
+                                <span class="patient-avatar">{{(app.PatientName || 'P').charAt(0).toUpperCase()}}</span>
+                                <div>
+                                    <strong>{{app.PatientName || 'Unknown patient'}}</strong>
+                                    <small>{{app.PatientEmailId || 'Email not provided'}}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Contact">{{app.PatientContact || 'Not provided'}}</td>
+                        <td data-label="Feedback">
+                            <p class="feedback-message">{{app.PatientMessage || 'No message submitted.'}}</p>
+                        </td>
+                        <td data-label="Submitted">
+                            <span class="date-label">{{app.PostedDate || 'Not available'}}</span>
+                        </td>
+                        <td data-label="Rating">
+                            <div class="rating" [attr.aria-label]="(app.StarRanking || 0) + ' out of 5 stars'">
+                                <i class="zmdi zmdi-star"></i>
+                                <strong>{{app.StarRanking || 0}}</strong>
+                                <span>/ 5</span>
+                            </div>
+                        </td>
+                        <td data-label="Status">
+                            <span class="status-badge" [class.verified]="app.Status == 1" [class.pending]="app.Status != 1">
+                                <i class="zmdi" [ngClass]="app.Status == 1 ? 'zmdi-check-circle' : 'zmdi-time'">
+                                </i>
+                                {{app.Status == 1 ? 'Verified' : 'Pending'}}
+                            </span>
+                        </td>
+                        <td data-label="Actions" class="actions-column">
+                            <div class="row-actions">
+                                <button type="button" *ngIf="app.Status == 0" (click)="verifyFeedback(app)"
+                                    class="action-button verify-action" title="Verify feedback">
+                                    <i class="zmdi zmdi-check"></i>
+                                    <span>Verify</span>
+                                </button>
+                                <button type="button" *ngIf="app.Status == 0" (click)="EditFeedback(app)"
+                                    class="action-button" title="Edit feedback">
+                                    <i class="zmdi zmdi-edit"></i>
+                                </button>
+                                <button type="button" (click)="deleteFeedback(app.FeedbackId)"
+                                    class="action-button delete-action" title="Delete feedback">
+                                    <i class="zmdi zmdi-delete"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
 
-                                    
-                                  </td>
-                                
-                                </tr>
+            <div class="empty-reviews" *ngIf="feedbacks.length === 0">
+                <div class="empty-icon"><i class="zmdi zmdi-comments"></i></div>
+                <h3>No {{type == 1 ? 'verified' : type == 0 ? 'pending' : ''}} reviews found</h3>
+                <p>Patient feedback will appear here once it is submitted.</p>
+            </div>
+        </div>
+    </section>
 
-
-                          </tbody>
-                      </table>
-                  </div>
-              </div>
-              <div *ngIf="isEdit" style="position: absolute; left:33%; top:0; width: 400px; height : 400px; z-index: 5000 ">
-                <form id="edit">
-                 <div class="col-md-12">
-                    
-                     <textarea [(ngModel)] ="text" name="txt"   style="width: 400px; height:400px"></textarea>
-                 </div>  
-                <div class="col-md-12" style="text-align:right">
-                   <button (click)="saveText()" value="Save" class="btn btn-primary">Save</button> &nbsp;
-                   <button (click)="isEdit = false" value="Cancel" class="btn">Cance</button>
+    <div class="edit-overlay" *ngIf="isEdit" role="dialog" aria-modal="true" aria-labelledby="editReviewTitle">
+        <div class="edit-modal">
+            <div class="edit-modal-header">
+                <div>
+                    <p>Feedback management</p>
+                    <h2 id="editReviewTitle">Edit patient review</h2>
                 </div>
-              </form>
-                </div>
-             
-          </div>
-      </div>
-  </div>
-  
+                <button type="button" class="modal-close" (click)="isEdit = false" aria-label="Close">
+                    <i class="zmdi zmdi-close"></i>
+                </button>
+            </div>
 
+            <form (submit)="saveText()">
+                <div class="form-field">
+                    <label for="reviewMessage">Patient message</label>
+                    <textarea id="reviewMessage" [(ngModel)]="text" name="reviewText"
+                        placeholder="Enter the patient feedback message"></textarea>
+                </div>
+
+                <div class="edit-modal-actions">
+                    <button type="button" class="secondary-button" (click)="isEdit = false">Cancel</button>
+                    <button type="submit" class="primary-button">
+                        <i class="zmdi zmdi-check"></i>
+                        Save changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>

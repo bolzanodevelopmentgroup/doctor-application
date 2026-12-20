@@ -15,7 +15,7 @@ import { IMyDrpOptions } from 'mydaterangepicker';
 import { IMyDpOptions, IMyDateModel } from 'mydatepicker';
 import * as $ from 'jquery';
 import * as moment from 'moment';
-import { OnChanges } from '@angular/core/src/metadata/lifecycle_hooks';
+import { OnChanges } from '@angular/core';
 
 @Component({
   selector: 'app-doctor-schedule',

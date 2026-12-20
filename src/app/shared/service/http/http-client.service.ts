@@ -1,8 +1,7 @@
 import { Injectable, Inject } from '@angular/core';
 import {IHttpClient } from '../../interface/http-client';
-import { Http, Response, Headers, RequestOptions } from '@angular/http';
+import { HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/map';
 import {IAppConfig} from '../../interface/app-config';
 import {IHeader} from '../../interface/iheader';
 import { APP_CONFIG } from '../../constant/app-constant';
@@ -12,7 +11,7 @@ import { HttpService} from './interceptor-service.service';
 export class HttpClientService implements IHttpClient {
   Uri:string="";
   GrantType : string ="";
-  header : Headers = null;
+  header : HttpHeaders = null;
   url : string = "";  
   data : any = null;
   files : any[] = null;
@@ -27,9 +26,9 @@ export class HttpClientService implements IHttpClient {
   public setHeader(header: IHeader[]) : void {
     this.header = null;
     if (header !== null) {
-        this.header = new Headers();
+        this.header = new HttpHeaders();
         header.forEach(element => {
-          this.header.append(element.key, element.value);
+          this.header = this.header.append(element.key, element.value);
         });
     }
   }
@@ -41,12 +40,12 @@ export class HttpClientService implements IHttpClient {
   }
 
   public getDataWithUrlEncode(data : string) : Observable<any> {
-     return this.http.post(this.url,data,{
-        headers: this.header }).map(res => <any>res.json());
+      return this.http.post(this.url,data,{
+        headers: this.header });
   }
   public getData() : Observable<any> {
     return this.http.get(this.url,{
-        headers: this.header }).map(res => <any>res.json());
+      headers: this.header });
   }
 
   public postDataWithFile(header : IHeader[]): Observable<any> {
@@ -85,16 +84,16 @@ export class HttpClientService implements IHttpClient {
     });
   }
   public postData() : Observable<any> {
-     return this.http.post(this.url,this.data,{
-        headers: this.header }).map(res => <any>res.json());
+      return this.http.post(this.url,this.data,{
+        headers: this.header });
   }
   public putData() : Observable<any> {
-     return this.http.put(this.url,this.data,{
-        headers: this.header }).map(res => <any>res.json());
+      return this.http.put(this.url,this.data,{
+        headers: this.header });
   }
   public deleteData() : Observable<any> {
-     return this.http.delete(this.url,{
-        headers: this.header }).map(res => <any>res.json());
+      return this.http.delete(this.url,{
+        headers: this.header });
   }
 
 }

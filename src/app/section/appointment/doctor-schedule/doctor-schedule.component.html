@@ -1,5 +1,19 @@
+<div class="schedule-page">
+<header class="schedule-header">
+    <div>
+        <p>Scheduling</p>
+        <h1>Doctor Schedule</h1>
+        <span>Create clinic schedules, review availability and manage appointments.</span>
+    </div>
+    <nav class="schedule-navigation" aria-label="Schedule management links">
+        <a [routerLink]="['../../appointment/addschedule']" class="active"><i class="zmdi zmdi-calendar-note"></i> Manage schedule</a>
+        <a [routerLink]="['../../appointment/viewappointment']"><i class="zmdi zmdi-calendar-check"></i> View appointments</a>
+        <a [routerLink]="['../../appointment/viewappointment']" class="book-appointment-link"><i class="zmdi zmdi-plus-circle"></i> Book appointment</a>
+        <a [routerLink]="['../../user/viewuser']"><i class="zmdi zmdi-accounts"></i> All doctors</a>
+    </nav>
+</header>
 
-<div class="container-fluid">
+<div class="container-fluid schedule-content">
   <div class="row">
       <div class="col-md-3">
           <div class="card m-t-15">
@@ -10,7 +24,7 @@
                             <app-loader-data [loading]="Userloading"  ></app-loader-data>
                        </div>
                       <div class="bg-white">
-                          <button type="button" class="btn btn-raised btn-primary btn-sm" data-toggle="modal" [routerLink] = "['../../user/createuser']"> <i class="zmdi zmdi-plus"></i> Add Doctor</button>
+                          <button type="button" class="add-doctor-link" [routerLink]="['../../user/createuser']"> <i class="zmdi zmdi-plus"></i> Add Doctor</button>
                       </div>
                       <!-- /left side header --> 
                       

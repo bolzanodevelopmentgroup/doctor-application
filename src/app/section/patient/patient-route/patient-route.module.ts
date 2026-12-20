@@ -15,7 +15,6 @@ import { ClinicalNotesComponent } from '../view-patient-profile/clinical-notes/c
 import { TreatmentPlanComponent } from '../view-patient-profile/treatment-plan/treatment-plan.component';
 import { PrescriptionComponent } from '../view-patient-profile/prescription/prescription.component';
 import { FilterTextPipe } from '../pipe/filter-text.pipe'
-import { PatientDialogBox } from '../../../shared/component/dialog-box/dialog.component';
 import { AddPatientAppointmentComponent} from '../add-appointment/add-appointment.component';
 @NgModule({
   imports: [
@@ -37,7 +36,7 @@ import { AddPatientAppointmentComponent} from '../add-appointment/add-appointmen
     FilterTextPipe,
     LoaderComponentPatientData,
     EditPatientComponent,
-    PatientDialogBox, VitalSignComponent, AppointmentComponent, ClinicalNotesComponent, TreatmentPlanComponent, PrescriptionComponent,AddPatientAppointmentComponent
+    VitalSignComponent, AppointmentComponent, ClinicalNotesComponent, TreatmentPlanComponent, PrescriptionComponent,AddPatientAppointmentComponent
   ],
   providers : [CommonServiceService],
   schemas: [ NO_ERRORS_SCHEMA ],

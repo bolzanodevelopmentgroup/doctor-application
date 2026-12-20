@@ -10,14 +10,14 @@ import { DialogAction, ActionMessage } from '../../../shared/enum/dialog-action.
 })
 export class ViewUsersComponent implements OnInit {
 
-   usrData : User = new User(null,'','','',null);
+   usrData : User = new User(0,'','','',0);
   loading : boolean = false;
   listLoading : boolean = false;
   message : string = "";
-  Users : User[];
-  selectedObject : User;
+  Users : User[] = [];
+  selectedObject : User | null = null;
   isAdd : boolean = true;
-  user:any;
+  user: any = null;
   constructor(private _sharedService: SharedService, private _usrService : UserService) { 
     
     this.isAdd = true;
@@ -34,8 +34,8 @@ export class ViewUsersComponent implements OnInit {
   
   clearData() : void {
       this.usrData.UserName="";
-      this.usrData.UserPassword=null;
-      this.usrData.UserRoleId=null;
+      this.usrData.UserPassword="";
+      this.usrData.UserRoleId=0;
       this.usrData.UserRole = "";
       this.isAdd = true;
   }
@@ -75,7 +75,8 @@ export class ViewUsersComponent implements OnInit {
   } 
   delete() : void {
       this.loading = true;
-      this._usrService.deleteUser( this.selectedObject).subscribe(data=>{
+      if (!this.selectedObject) return;
+      this._usrService.deleteUser(this.selectedObject).subscribe(data=>{
         this.listLoading = false;
         this.message = "User " + ActionMessage.DELETESUCCESS.toString();
         this.clearData();
@@ -114,7 +115,7 @@ export class ViewUsersComponent implements OnInit {
       });
   }
   ngOnInit() {
-    this.user = JSON.parse(sessionStorage.getItem("User"));
+    this.user = JSON.parse(sessionStorage.getItem("User") || '{}');
     this.getUsers();
   }
  ngAfterViewChecked() {
@@ -125,5 +126,10 @@ export class ViewUsersComponent implements OnInit {
   }
   bookAppointment(usr : User) {
     this._sharedService.overlay( {'module' :'USER','type' : 'Appointment','isShow' : true,'data' : usr, 'secondData' : null});
+  }
+  get specializationCount(): number {
+    if (!this.Users) return 0;
+    const values = this.Users.map((usr: any) => usr.SpecializationText).filter((value: string) => !!value);
+    return Array.from(new Set(values)).length;
   }
 }

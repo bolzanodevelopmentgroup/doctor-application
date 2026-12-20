@@ -1,4 +1,17 @@
- 
+<div class="patient-profile-page">
+<header class="patient-profile-header">
+    <div>
+        <p class="page-eyebrow">Patient care record</p>
+        <h1>Patient Profile</h1>
+        <span>Review patient details, appointments, clinical notes and prescriptions.</span>
+    </div>
+    <nav class="patient-profile-links">
+        <a [routerLink]="['../../patient/viewpatient']"><i class="zmdi zmdi-accounts"></i> All patients</a>
+        <a [routerLink]="['../../patient/createpatient']"><i class="zmdi zmdi-account-add"></i> Add patient</a>
+        <a [routerLink]="['../../appointment/viewappointment']"><i class="zmdi zmdi-calendar-check"></i> Appointments</a>
+    </nav>
+</header>
+
     <div class="container-fluid">
         <div class="block-header">
             <div class="row clearfix">
@@ -182,4 +195,4 @@
             </div>
         </div>
     </div>
- 
+</div>

@@ -65,10 +65,11 @@ export class PrescriptionComponent implements OnInit {
 
 
 
-  onChange(event: EventTarget, index: number) {
-    let eventObj: MSInputMethodContext = <MSInputMethodContext> event;
-    let target: HTMLInputElement = <HTMLInputElement> eventObj.target;
-    let files: FileList = target.files;
+  onChange(event: Event, index: number) {
+    const files = (event.target as HTMLInputElement).files;
+    if (!files || files.length === 0) {
+      return;
+    }
     this.files[index].file = files[0];
     this.files[index].text = files[0].name;
     

@@ -1,40 +1,80 @@
+<div class="login-shell">
+    <main class="login-card" aria-label="PMS login">
+        <section class="login-brand" aria-label="Practice Management System">
+            <div class="brand-content">
+                <div class="brand-logo-wrap">
+                    <img src="../../../assets/images/logo.jpg" alt="PMS" class="brand-logo" />
+                    <span>PMS</span>
+                </div>
+                <p class="brand-eyebrow">Practice Management System</p>
+                <h2>Better care starts with an organized practice.</h2>
+                <p class="brand-description">Manage appointments, patient records, clinical schedules and daily practice operations from one secure workspace.</p>
 
-<div class="container">
-    <div class="card-top"><img src="../../../assets/images/logo.jpg"/></div>
-    <div class="card">
-        <h1 class="title"><span>PMS</span>Login <span class="msg">Sign in to start your session</span></h1>
-        <div class="col-md-12">
-            <form id="sign_in" (submit)="login()">
-                
-                <div class="input-group"> <span class="input-group-addon"> <i class="zmdi zmdi-account"></i> </span>
-                    <div class="form-line">
-                        <input   [(ngModel)]="user.email" id="email" 
-                            type="text" class="form-control" id="username" name="username" placeholder="Username" required autofocus>
+                <div class="brand-features" aria-label="PMS features">
+                    <div><i class="zmdi zmdi-calendar-check"></i><span>Appointments</span></div>
+                    <div><i class="zmdi zmdi-accounts"></i><span>Patient records</span></div>
+                    <div><i class="zmdi zmdi-chart"></i><span>Reports</span></div>
+                </div>
+            </div>
+            <div class="brand-pattern" aria-hidden="true"></div>
+        </section>
+
+        <section class="login-form-panel">
+            <div class="mobile-brand">
+                <img src="../../../assets/images/logo.jpg" alt="PMS" />
+                <span>Practice Management System</span>
+            </div>
+
+            <div class="form-heading">
+                <p class="welcome">Secure staff portal</p>
+                <h1>Sign in to your account</h1>
+                <p class="form-subtitle">Enter your credentials to access your practice workspace.</p>
+            </div>
+
+            <form id="sign_in" (submit)="login()" novalidate>
+                <div class="field-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrap">
+                        <i class="zmdi zmdi-account" aria-hidden="true"></i>
+                        <input [(ngModel)]="user.email" type="text" class="form-control" id="username" name="username" placeholder="Enter your username" autocomplete="username" required autofocus>
                     </div>
                 </div>
-                <div class="input-group"> <span class="input-group-addon"> <i class="zmdi zmdi-lock"></i> </span>
-                    <div class="form-line">
-                        <input [(ngModel)]="user.password" id="password" 
-                            type="password"  class="form-control" id="password" name="password" placeholder="Password" required>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <i class="zmdi zmdi-lock" aria-hidden="true"></i>
+                        <input [(ngModel)]="user.password" type="password" class="form-control" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
                     </div>
                 </div>
-                 <div class="input-group login-error">
-                      <span class="input-group-addon" *ngIf="errorMsg !== ''" style="color:#f15f79; white-space : pre-wrap;width: 100%;"> {{errorMsg}} </span>
-                     <app-loader [loading]="loading"></app-loader>
-                </div>
-                <div>
-                    <div class="">
+
+                <div class="form-options">
+                    <div class="remember-option">
                         <input type="checkbox" name="rememberme" id="rememberme" class="filled-in chk-col-pink">
-                        <label for="rememberme">Remember Me</label>
+                        <label for="rememberme">Remember me</label>
                     </div>
-                    <div class="text-center">
-                        <input type="submit" id="signin" value="SIGN IN" class="btn btn-raised waves-effect g-bg-cyan"/>
-                        <a href="sign-up.html" class="btn btn-raised waves-effect" style="display:none">SIGN UP</a>
-                    </div>
-                    <div class="text-center"> <a [routerLink] = "['/forget']">Forgot Password?</a></div>
+                    <a [routerLink]="['/forget']" class="forgot-link">Forgot password?</a>
                 </div>
+
+                <div class="login-error" *ngIf="errorMsg !== ''" role="alert">
+                    <i class="zmdi zmdi-alert-circle" aria-hidden="true"></i>
+                    <span>{{errorMsg}}</span>
+                </div>
+
+                <app-loader [loading]="loading"></app-loader>
+
+                <button type="submit" id="signin" class="signin-button" [disabled]="loading">
+                    <span *ngIf="!loading">Sign in</span>
+                    <span *ngIf="loading">Signing in...</span>
+                    <i class="zmdi zmdi-arrow-right" aria-hidden="true"></i>
+                </button>
             </form>
-        </div>
-    </div>    
+
+            <p class="security-note">
+                <i class="zmdi zmdi-shield-check" aria-hidden="true"></i>
+                Secure authorized access
+            </p>
+        </section>
+    </main>
 </div>
 <div class="theme-bg"></div>

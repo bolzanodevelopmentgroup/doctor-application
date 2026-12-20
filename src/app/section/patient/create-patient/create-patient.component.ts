@@ -55,10 +55,11 @@ hideMessage() : void {
     this.message = '';
   }, 2000);
 };
-onChange(event: EventTarget) {
-  let eventObj: MSInputMethodContext = <MSInputMethodContext> event;
-  let target: HTMLInputElement = <HTMLInputElement> eventObj.target;
-  let files: FileList = target.files;
+onChange(event: Event) {
+  const files = (event.target as HTMLInputElement).files;
+  if (!files || files.length === 0) {
+    return;
+  }
   this.profilePic = files[0];
   this.text = files[0].name;
   

@@ -1,199 +1,173 @@
- 
-    <div class="container-fluid">
-        <div class="block-header">
-            <h2>Add Doctor</h2>
-            <small class="text-muted"></small>
+<div class="doctor-form-page">
+    <header class="doctor-form-header">
+        <div>
+            <p class="page-eyebrow">Doctor management</p>
+            <h1>{{isAdd ? 'Add Doctor' : 'Edit Doctor'}}</h1>
+            <p>{{isAdd ? 'Create a secure account and complete the doctor profile.' : 'Update the doctor account and profile information.'}}</p>
         </div>
-           <div class="row clearfix">
-			<div class="col-md-12 col-xs-12">
-				<div class="card">
-                    <form id="userform" (submit)="saveUser()">
-					<div class="header">
-						<h2 style="width : 75%;display : inline-block">User's Account Information</h2>
-						 
-                         <div class="text-center" style="width : 20%;display : inline-block">
-                                <app-loader-data [loading]="loading"></app-loader-data>     
-                        </div>
-					</div>
-					<div class="body">
-                        <div class="row clearfix">
-                            <div class="col-sm-12 col-xs-12">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input [disabled] = "!isAdd" [(ngModel)] = "usrData.UserName" name="username" type="text" class="form-control" placeholder="User Name" required>
-                                    </div>
-                                </div>
-                            </div>
-                           
-                            <div class="col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input [(ngModel)] = "usrData.UserPassword" name="password"  type="password" class="form-control" placeholder="Password" [required]="isAdd">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input type="text" [(ngModel)] = "usrData.UserRePassword"  type="password" name="repassword" class="form-control" placeholder="Confirm Password"  [required]="isAdd">
-                                    </div>
-                                </div>
-                            </div>
-                             
-                        </div>
-                    </div>
-			 
-					<div class="header">
-						<h2>Basic Information </h2>
-						 
-					</div>
-					<div class="body">
-                        <div class="row clearfix">
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <select type="text" [(ngModel)] = "usrData.Type" id="type"  name="type" class="form-control" required>
-                                            <option value="Dr.">Dr.</option>
-                                            <option value="Mr.">Mr.</option>
-                                            <option value="Mrs.">Mrs.</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input type="text" [(ngModel)] = "usrData.FirstName" id="fname" name="fname" class="form-control" placeholder="First Name" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input type="text"[(ngModel)] = "usrData.LastName" id="lname" name="lname"  class="form-control" placeholder="Last Name" required>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row clearfix">
-                             
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                        <div class="form-line">
-                                            <select class="form-control" name="gender" id="gender" [(ngModel)] = "usrData.Gender" required>
-                                                <option value="">-- Gender --</option>
-                                                <option value="M">Male</option>
-                                                <option value="F">Female</option>
-                                            </select>
-                                        </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                        <div class="form-line">
-                                            <select class="form-control" name="role" id="role" [(ngModel)] = "dopdownData.UserRoleId" required>
-                                                <option value="">-- Role --</option>
-                                                <option *ngFor="let role of roleList" value="{{role.RoleId}}">{{role.RoleName}}</option>
-                                            </select>
-                                        </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                        <div class="form-line">
-                                            <select class="form-control" id="spec" name="spec" [(ngModel)] = "dopdownData.SpecializationId" required>
-                                                <option value="">-- Specialize --</option>
-                                                <option *ngFor="let spec of specializeList" value="{{spec.SpecializeId}}">{{spec.SpecializeText}}</option>
-                                            </select>
-                                        </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row clearfix">    
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input type="number" [(ngModel)] = "usrData.ContactNo" id="contact" name="contact" class="form-control" placeholder="Phone" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input type="email" [(ngModel)] = "usrData.Email" id="email" name="email" class="form-control" placeholder="Enter Your Email" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4 col-xs-6"  >
-                                <div class="form-group">
-                                    <div class="form-line">
-                                            <input [value]="usrData.ColorCode" [style.background]="usrData.ColorCode" [(colorPicker)]="usrData.ColorCode"/>
-                                    </div>
-                                    <div class="form-line" style="display:none">
-                                        <input type="text"  [(ngModel)] = "usrData.FacebookProfile" id="facebook" name="facebook" class="form-control" placeholder="Facebook Url" >
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row clearfix">    
-                             <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <select class="form-control" id="org" name="org" [(ngModel)] = "dopdownData.OrganizationId" (change) = "loadClinic()" required>
-                                            <option value="">-- Organization --</option>
-                                            <option *ngFor="let org of organizations" value="{{org.OrgId.toString()}}">{{org.OrgName}}</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4 col-xs-6">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <select class="form-control" multiple id="clic" name="clic" [(ngModel)] = "clinicData" required>
-                                            <option value="">-- Clinic --</option>
-                                             <option *ngFor="let org of clinics" value="{{org.ClinicId.toString()}}">{{org.ClinicName}}</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
+        <app-loader-data [loading]="loading"></app-loader-data>
+    </header>
 
-                            <div class="col-sm-4 col-xs-6" style="display:none">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                        <input type="text"  [(ngModel)] = "usrData.LinkedInProfile" id="link" name="link"  class="form-control" placeholder="Linkedin Url">
-                                    </div>
-                                </div>
-                            </div>
-                                                   
-                        </div>
-                        <div class="row clearfix">
-                             
-                                <div class="col-sm-6 col-xs-6">
-                                    <div class="col-sm-9">
-                                        <label for="file" class="custom-file-upload">
-                                                <i class="zmdi zmdi-cloud-upload"></i> Upload
-                                            </label>
-                                    <input type="file"  id="file" (change)="onChange($event)"  name="file"   />
-    
-                                    </div>
-                                    <div class="col-md-12">
-                                            {{text}}
-                                    </div>
-                                </div>
-                             
-                        </div>
-                        <div class="row clearfix"> 
-                            <div class="col-xs-12">
-                                <button type="submit" name="btnSubmit" id="btnSubmit"  ng-disabled="loading" class="btn btn-raised g-bg-cyan">Submit</button>
-                                <button type="button" name="btnCancel" id="btnCancel" ng-disabled="loading" class="btn btn-raised"  (click) = "cancelData()">Cancel</button>
-
-                                <span style="margin-left : 200px">{{message}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    </form>
+    <form id="userform" class="doctor-form" (submit)="saveUser()" novalidate>
+        <section class="form-card">
+            <div class="form-card-heading">
+                <span class="heading-icon"><i class="zmdi zmdi-account-key"></i></span>
+                <div>
+                    <p>Login access</p>
+                    <h2>Account information</h2>
                 </div>
-			</div>
-           </div>
-    </div>
- 
+            </div>
+
+            <div class="form-card-body account-grid">
+                <div class="form-field full-width">
+                    <label for="username">Username <span>*</span></label>
+                    <input [disabled]="!isAdd" [(ngModel)]="usrData.UserName" name="username" id="username"
+                        type="text" class="pro-input" placeholder="Enter a unique username" required>
+                    <small *ngIf="isAdd">This username will be used to sign in.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password <span *ngIf="isAdd">*</span></label>
+                    <input [(ngModel)]="usrData.UserPassword" name="password" id="password"
+                        type="password" class="pro-input" placeholder="Create a strong password" [required]="isAdd">
+                    <small>Use at least 6 characters with uppercase, lowercase and a number.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="repassword">Confirm password <span *ngIf="isAdd">*</span></label>
+                    <input [(ngModel)]="usrData.UserRePassword" type="password" name="repassword" id="repassword"
+                        class="pro-input" placeholder="Re-enter the password" [required]="isAdd">
+                </div>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <div class="form-card-heading">
+                <span class="heading-icon"><i class="zmdi zmdi-account-circle"></i></span>
+                <div>
+                    <p>Professional details</p>
+                    <h2>Doctor profile</h2>
+                </div>
+            </div>
+
+            <div class="form-card-body">
+                <div class="field-grid three-columns">
+                    <div class="form-field">
+                        <label for="type">Title <span>*</span></label>
+                        <select [(ngModel)]="usrData.Type" id="type" name="type" class="pro-select" required>
+                            <option value="Dr.">Dr.</option>
+                            <option value="Mr.">Mr.</option>
+                            <option value="Mrs.">Mrs.</option>
+                            <option value="Ms.">Ms.</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="fname">First name <span>*</span></label>
+                        <input type="text" [(ngModel)]="usrData.FirstName" id="fname" name="fname"
+                            class="pro-input" placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="lname">Last name <span>*</span></label>
+                        <input type="text" [(ngModel)]="usrData.LastName" id="lname" name="lname"
+                            class="pro-input" placeholder="Enter last name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="gender">Gender <span>*</span></label>
+                        <select class="pro-select" name="gender" id="gender" [(ngModel)]="usrData.Gender" required>
+                            <option value="">Select gender</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                            <option value="O">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="role">Role <span>*</span></label>
+                        <select class="pro-select" name="role" id="role" [(ngModel)]="dopdownData.UserRoleId" required>
+                            <option value="">Select role</option>
+                            <option *ngFor="let role of roleList" value="{{role.RoleId}}">{{role.RoleName}}</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="spec">Specialization <span>*</span></label>
+                        <select class="pro-select" id="spec" name="spec" [(ngModel)]="dopdownData.SpecializationId" required>
+                            <option value="">Select specialization</option>
+                            <option *ngFor="let spec of specializeList" value="{{spec.SpecializeId}}">{{spec.SpecializeText}}</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact">Mobile number <span>*</span></label>
+                        <input type="tel" [(ngModel)]="usrData.ContactNo" id="contact" name="contact"
+                            class="pro-input" placeholder="Enter mobile number" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email address <span>*</span></label>
+                        <input type="email" [(ngModel)]="usrData.Email" id="email" name="email"
+                            class="pro-input" placeholder="doctor@example.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="doctorColor">Calendar color</label>
+                        <div class="color-picker-row">
+                            <span class="color-preview" [style.background]="usrData.ColorCode"></span>
+                            <input id="doctorColor" [value]="usrData.ColorCode" [style.background]="usrData.ColorCode"
+                                [(colorPicker)]="usrData.ColorCode" class="color-input" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="org">Organization <span>*</span></label>
+                        <select class="pro-select" id="org" name="org" [(ngModel)]="dopdownData.OrganizationId"
+                            (change)="loadClinic()" required>
+                            <option value="">Select organization</option>
+                            <option *ngFor="let org of organizations" value="{{org.OrgId.toString()}}">{{org.OrgName}}</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field clinic-field">
+                        <label for="clinic">Assigned clinic <span>*</span></label>
+                        <select class="pro-select clinic-select" multiple id="clinic" name="clinic"
+                            [(ngModel)]="clinicData" required>
+                            <option *ngFor="let org of clinics" value="{{org.ClinicId.toString()}}">{{org.ClinicName}}</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select more than one clinic.</small>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Profile photo</label>
+                        <label for="file" class="upload-box">
+                            <i class="zmdi zmdi-cloud-upload"></i>
+                            <span>{{text || 'Choose a profile image'}}</span>
+                        </label>
+                        <input type="file" id="file" class="file-input" (change)="onChange($event)" name="file" accept="image/*">
+                    </div>
+
+                    <input type="text" [(ngModel)]="usrData.FacebookProfile" id="facebook" name="facebook"
+                        class="form-control" placeholder="Facebook URL" hidden>
+                    <input type="text" [(ngModel)]="usrData.LinkedInProfile" id="link" name="link"
+                        class="form-control" placeholder="LinkedIn URL" hidden>
+                </div>
+
+                <div class="form-message" [class.success-message]="message.indexOf('success') >= 0"
+                    [class.error-message]="message !== '' && message.indexOf('success') < 0" *ngIf="message">
+                    {{message}}
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" name="btnCancel" id="btnCancel" class="secondary-button"
+                        [disabled]="loading" (click)="cancelData()">Cancel</button>
+                    <button type="submit" name="btnSubmit" id="btnSubmit" class="primary-button" [disabled]="loading">
+                        <i class="zmdi zmdi-check"></i>
+                        {{isAdd ? 'Add Doctor' : 'Save Changes'}}
+                    </button>
+                </div>
+            </div>
+        </section>
+    </form>
+</div>

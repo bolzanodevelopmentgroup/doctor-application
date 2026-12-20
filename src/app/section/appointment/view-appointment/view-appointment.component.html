@@ -1,197 +1,232 @@
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-md-2">
-            <div class="card m-t-15">
-                <div class="body">
-                    <div class="tcol">
+<div class="appointment-page">
+    <header class="appointment-header">
+        <div>
+            <p class="page-eyebrow">Scheduling</p>
+            <h1>Appointments</h1>
+        </div>
+        <button type="button" class="header-add-button" *ngIf="!isReschedule && !isBooking" (click)="isBooking=true">
+            <i class="zmdi zmdi-plus"></i>
+            New appointment
+        </button>
+    </header>
 
-                        <!-- /left side header -->
-
-                        <!-- left side body -->
-                        <div id="external-events">
-                            <span class="form-control">Doctor :</span>
-                            <ul class="form-control"   name="user" id="user">
-                                   
-                                    <li value="0" *ngIf="user !== null && user.UserRoleId <2" (click)="appointment.AppointmentDoctorId = 0;showClinic() ">All</li>
-                                    <li *ngFor="let usr of Users" (click)="appointment.AppointmentDoctorId = usr.UserId;showClinic() "><span [ngStyle]="{'background-color':usr.ColorCode}">&nbsp;</span>{{usr.Type}} {{usr.FirstName}}</li>
-                            </ul>
-                            <span class="form-control">Clinic :</span>
-                            <select class="form-control" name="cl" id="cl" (change)="getScheduleForMonth()" [(ngModel)]="appointment.AppointmentClinicId" required>
-                                    <option value="null">--Select Clinic--</option>
-                                    <option *ngFor="let cl of clinics" value="{{cl.AssociateClinicId}}">{{cl.AssociateClinicName}}</option>
-                                </select>
-                           
-                        </div>
-                    </div>
+    <div class="appointment-layout"
+        [class.with-details]="!isReschedule && !isBooking"
+        [class.with-action-panel]="isReschedule || isBooking">
+        <aside class="filter-panel surface-panel">
+            <div class="panel-heading">
+                <span class="heading-icon"><i class="zmdi zmdi-tune"></i></span>
+                <div>
+                    <p>Filters</p>
+                    <h2>Search schedule</h2>
                 </div>
             </div>
-        </div>
-        <div class="col-md-8">
-            <calendar [events]="taskAvailable" (getevent)="getdata($event)" (booking)="booking($event)" [schedule] ="scheduleData" [slot] = "timeslot"></calendar>
-        </div>
-        <div class="col-md-2" *ngIf="!isReschedule && !isBooking">
-            <div style="width:70%; display:inline-block; padding-top:10px">
-                <my-date-picker id="viewapp" name="mydate"  [options]="dtOptions" [(ngModel)]="appDate"  required style="border:1px #ddd solid; padding-top:20px"></my-date-picker></div>
 
-            <div style="width:25%;padding-top: 20px; float: right;">
-                <a data-toggle="modal"  style="margin: 0 5px 0 5px;" (click) = "searchAppointment()" title="Search Appointment">
-                        <i class="zmdi zmdi-search"></i>
-                </a>
-                <a data-toggle="modal" data-target="appointmentModal"  style="margin: 0 5px 0 5px;" (click) = "isBooking=true" title="Add Appointment">
-                        <i class="zmdi zmdi-calendar-check"></i>
-                </a>
-            </div>  
-             
-            <span class="form-control" style="margin-top : 20px">Appointment List :</span>
-            <div class="appt-list" *ngFor="let appt of dayAppointments;">
-                <div><span [ngStyle]="{'background-color':appt.DoctorColorCode}">&nbsp;</span><a [routerLink] = "['../../patient/patientprofile', appt.AppointmentPatientId]">{{appt.AppointmentPatientName}} -{{appt.UserPin}}</a>
-                    <p>({{appt.AppointmentDay}} - {{appt.AppointmentTime}})</p> 
-                    <p>{{appt.AppointmentPatientContactNo}}</p>
-                    <p>{{appt.AppointmentServiceName}}</p>
-                    <p><a (click) ="cancelAppointment(appt)" title="Cancel Appointment"><i class="zmdi zmdi-close"></i></a> <a (click) ="reschedulAppointment(appt)" title="Reschedule Appointment" style="margin-left:20px"><i class="zmdi zmdi-calendar-check"></i></a></p>
+            <div id="external-events" class="filter-body">
+                <div class="filter-field">
+                    <label>Doctor</label>
+                    <ul class="doctor-list" name="user" id="doctorFilter">
+                        <li *ngIf="user !== null && user.UserRoleId < 2"
+                            [class.active]="appointment.AppointmentDoctorId == 0"
+                            (click)="appointment.AppointmentDoctorId = 0; showClinic()">
+                            <span class="doctor-dot all-dot"></span>
+                            All doctors
+                        </li>
+                        <li *ngFor="let usr of Users"
+                            [class.active]="appointment.AppointmentDoctorId == usr.UserId"
+                            (click)="appointment.AppointmentDoctorId = usr.UserId; showClinic()">
+                            <span class="doctor-dot" [ngStyle]="{'background-color':usr.ColorCode}"></span>
+                            {{usr.Type}} {{usr.FirstName}}
+                        </li>
+                    </ul>
                 </div>
-            </div>  
-        </div>
-        
-        <div class="col-md-2" *ngIf="isReschedule">
-            <div class="row clearfix">
-                <form (submit) = "saveReschedulAppointment()"  validate autocomplete="false" name="rescheduleapp">
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <div class="form-line">
-                            <my-date-picker name="mydate" (dateChanged)="onDateChanged($event)" [options]="dtOptions" [(ngModel)]="rescheduleDate"></my-date-picker>
-                            <div *ngIf="schedulrloading" style="position: absolute; right: 0; top: 25px;" class="text-center">
-                                <img src="../../../../assets/images/loading.gif" width="30px" height="30px" />
-                            </div>
+
+                <div class="filter-field">
+                    <label for="appointmentClinic">Clinic</label>
+                    <select class="pro-select" name="cl" id="appointmentClinic"
+                        (change)="getScheduleForMonth()" [(ngModel)]="appointment.AppointmentClinicId" required>
+                        <option value="null">Select clinic</option>
+                        <option *ngFor="let cl of clinics" value="{{cl.AssociateClinicId}}">{{cl.AssociateClinicName}}</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <main class="calendar-panel surface-panel">
+            <calendar [events]="taskAvailable" (getevent)="getdata($event)"
+                (booking)="booking($event)" [schedule]="scheduleData" [slot]="timeslot"></calendar>
+        </main>
+
+        <aside class="details-panel surface-panel" *ngIf="!isReschedule && !isBooking">
+            <div class="panel-heading details-heading">
+                <span class="heading-icon"><i class="zmdi zmdi-calendar"></i></span>
+                <div>
+                    <p>Selected date</p>
+                    <h2>Appointments</h2>
+                </div>
+            </div>
+
+            <div class="date-actions">
+                <div class="date-picker-wrap">
+                    <my-date-picker id="viewapp" name="mydate" [options]="dtOptions" [(ngModel)]="appDate" required></my-date-picker>
+                </div>
+                <button type="button" class="icon-action search-action" (click)="searchAppointment()" title="Search appointments">
+                    <i class="zmdi zmdi-search"></i>
+                </button>
+            </div>
+
+            <div class="appointment-list">
+                <div class="empty-list" *ngIf="dayAppointments == null || dayAppointments.length == 0">
+                    <i class="zmdi zmdi-calendar-note"></i>
+                    <p>No appointments found</p>
+                </div>
+
+                <article class="appointment-card" *ngFor="let appt of dayAppointments">
+                    <div class="appointment-accent" [ngStyle]="{'background-color':appt.DoctorColorCode}"></div>
+                    <div class="appointment-card-body">
+                        <a class="patient-name" [routerLink]="['../../patient/patientprofile', appt.AppointmentPatientId]">
+                            {{appt.AppointmentPatientName}}
+                        </a>
+                        <span class="patient-pin">PIN {{appt.UserPin}}</span>
+                        <p class="appointment-time">
+                            <i class="zmdi zmdi-time"></i>
+                            {{appt.AppointmentDay}} · {{appt.AppointmentTime}}
+                        </p>
+                        <p *ngIf="appt.AppointmentPatientContactNo">
+                            <i class="zmdi zmdi-phone"></i>
+                            {{appt.AppointmentPatientContactNo}}
+                        </p>
+                        <p *ngIf="appt.AppointmentServiceName">
+                            <i class="zmdi zmdi-assignment"></i>
+                            {{appt.AppointmentServiceName}}
+                        </p>
+                        <div class="appointment-actions">
+                            <button type="button" (click)="cancelAppointment(appt)" title="Cancel appointment">
+                                <i class="zmdi zmdi-close"></i>
+                                Cancel
+                            </button>
+                            <button type="button" (click)="reschedulAppointment(appt)" title="Reschedule appointment">
+                                <i class="zmdi zmdi-calendar-check"></i>
+                                Reschedule
+                            </button>
                         </div>
                     </div>
+                </article>
+            </div>
+        </aside>
+
+        <aside class="details-panel surface-panel action-panel" *ngIf="isReschedule">
+            <div class="panel-heading details-heading">
+                <span class="heading-icon"><i class="zmdi zmdi-calendar-check"></i></span>
+                <div>
+                    <p>Modify appointment</p>
+                    <h2>Reschedule</h2>
                 </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <div class="form-line">
-                            <select class="form-control" name="slot" id="slot" [(ngModel)]="AppointmentSlotId" required>
-                                <option value="null">--Select Timeslot--</option>
-                                <option *ngFor="let cl of schedules"  value="{{cl.AppointmentSlotId}}">{{cl.AppointmentTime}}</option>
-                            </select>
-                        </div>
-                    </div>
+            </div>
+
+            <form (submit)="saveReschedulAppointment()" validate autocomplete="false" name="rescheduleapp" class="pro-form">
+                <div class="form-field">
+                    <label>New date</label>
+                    <my-date-picker name="mydate" (dateChanged)="onDateChanged($event)" [options]="dtOptions" [(ngModel)]="rescheduleDate"></my-date-picker>
                 </div>
-                <div class="col-sm-12">
-                    <button type="submit" data-dismiss="modal" name="btnSubmit " id="btnSubmit " class="btn btn-raised g-bg-cyan " [disabled]="reschedulrloading">Save</button>
-                    <button type="button" data-dismiss="modal" class="btn btn-raised " (click)="cancelReschedule()">Cancel</button>
+                <div class="form-field">
+                    <label for="rescheduleSlot">Time slot</label>
+                    <select class="pro-select" name="slot" id="rescheduleSlot" [(ngModel)]="AppointmentSlotId" required>
+                        <option value="null">Select time slot</option>
+                        <option *ngFor="let cl of schedules" value="{{cl.AppointmentSlotId}}">{{cl.AppointmentTime}}</option>
+                    </select>
                 </div>
-                <div class="col-sm-12">
-                        <div *ngIf="reschedulrloading" style="position: absolute; right: 0; top: 25px;" class="text-center">
-                                <img src="../../../../assets/images/loading.gif" width="30px" height="30px" />
-                            </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-button" [disabled]="reschedulrloading">Save changes</button>
+                    <button type="button" class="secondary-button" (click)="cancelReschedule()">Cancel</button>
+                </div>
+                <div *ngIf="reschedulrloading" class="loading-state">
+                    <img src="../../../../assets/images/loading.gif" width="28" height="28" alt="Loading" />
                 </div>
             </form>
+        </aside>
+
+        <aside class="details-panel surface-panel action-panel" *ngIf="isBooking">
+            <div class="panel-heading details-heading">
+                <span class="heading-icon"><i class="zmdi zmdi-calendar-check"></i></span>
+                <div>
+                    <p>Create schedule</p>
+                    <h2>New appointment</h2>
+                </div>
             </div>
-        </div>
-        <div class="col-md-2" *ngIf="isBooking">
-            <div class="row clearfix">
-                <form (submit) = "saveAppointment()"  validate autocomplete="false" name="bookapp">
-                        <div class="col-sm-12">
-                                <div class="form-group">
-                                    <div class="form-line">
-                                            <select class="form-control" (change)="showDocClinic()" name="user" id="user" [(ngModel)]="bookingappointment.AppointmentDoctorId" required>
-                                                    <option value="null">--Select Doctor--</option>
-                                                    <option *ngFor="let usr of Users" value="{{usr.UserId}}">{{usr.Type}} {{usr.FirstName}}</option>
-                                                </select>
-                                    </div>
-                                </div>
-                            </div>    
-                            <div class="col-sm-12">
-                                    <div class="form-group">
-                                        <div class="form-line">
-                                            <select class="form-control" name="cl" id="cl" (change)="getScheduleForDay()" [(ngModel)]="bookingappointment.AppointmentClinicId" required>
-                                                <option value="null">--Select Clinic--</option>
-                                                <option *ngFor="let cl of clinics" value="{{cl.AssociateClinicId}}">{{cl.AssociateClinicName}}</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <div class="form-line">
-                            <my-date-picker name="mybookdate" (dateChanged)="onDateBookingChanged($event)" [options]="dtOptions" [(ngModel)]="rescheduleDate"></my-date-picker>
-                            <div *ngIf="schedulrloading" style="position: absolute; right: 0; top: 25px;" class="text-center">
-                                <img src="../../../../assets/images/loading.gif" width="30px" height="30px" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="form-group">
-                        <div class="form-line">
-                            <select class="form-control" name="slot" id="slot" [(ngModel)]="bookingappointment.AppointmentSlotId" required>
-                                <option value="null">--Select Timeslot--</option>
-                                <option *ngFor="let cl of schedules"  value="{{cl.AppointmentSlotId}}">{{cl.AppointmentTime}}</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-12" (click)="setDefault($event)">
-                        <div class="form-group">
-                            <div class="form-line">
-                                <input class="form-control" autocomplete="off" placeholder="Patient Name" name="patientName" type="text" [(ngModel)]="patientName" (keyup)="searchClient(patientName)" (mouseup)="searchClient(patientName)" />
 
-                            </div>
-                        </div>
-                        <div id="search-result" class="search-result" [ngClass]="flag? 'search-result-open' : 'search-result-close'">
-                            <ul>
-                               <li>
-                                    <a (click)="onselectClient(null)" style="border-bottom: 1px solid #929292; padding: 5px; display:block">Add New Patient</a>
-                                </li>
-                                <li *ngFor="let cl of patientList" style="border-bottom: 1px solid #929292; padding: 5px; display:block">
-                                    <a (click)="onselectClient(cl)">{{cl.PatientFirstName}} {{cl.PatientLastName}}-{{cl.Patient_PIN}}-{{cl.PatientPrimaryMobNo}} </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                    </div>
-                    <div class="col-sm-12">
-                        <div class="form-group ">
-                            <div class="form-line ">
-                                <input type="text" placeholder="Patient Contact No" class="form-control" name="phone" id="phone" [(ngModel)]="bookingappointment.AppointmentPatientContactNo"/>
-                                   
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-12">
-                        <div class="form-group ">
-                            <div class="form-line ">
-                                <input type="text" class="form-control" placeholder="Patient Email" name="email" id="email" [(ngModel)]="bookingappointment.AppointmentPatientMail"/>
-                                   
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-12">
-                        <div class="form-group ">
-                            <div class="form-line ">
-                                <select class="form-control " name="srv " id="srv " [(ngModel)]="bookingappointment.AppointmentServiceId" required>
-                                    <option value="null">--Select Service--</option>
-                                    <option *ngFor="let cl of services"  value="{{cl.ServiceId}} ">{{cl.ServiceName}}</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                <div class="col-sm-12">
-                    <button type="submit" data-dismiss="modal" name="btnSubmit " id="btnSubmit " class="btn btn-raised g-bg-cyan " [disabled]="reschedulrloading">Save</button>
-                    <button type="button" data-dismiss="modal" class="btn btn-raised " (click)="clear()" (click)="isBooking=false; isNew = false;">Cancel</button>
+            <form (submit)="saveAppointment()" validate autocomplete="false" name="bookapp" class="pro-form">
+                <div class="form-field">
+                    <label for="bookingDoctor">Doctor</label>
+                    <select class="pro-select" (change)="showDocClinic()" name="user" id="bookingDoctor" [(ngModel)]="bookingappointment.AppointmentDoctorId" required>
+                        <option value="null">Select doctor</option>
+                        <option *ngFor="let usr of Users" value="{{usr.UserId}}">{{usr.Type}} {{usr.FirstName}}</option>
+                    </select>
                 </div>
-                <div class="col-sm-12">
-                        <div *ngIf="reschedulrloading" style="position: absolute; right: 0; top: 25px;" class="text-center">
-                                <img src="../../../../assets/images/loading.gif" width="30px" height="30px" />
-                            </div>
+
+                <div class="form-field">
+                    <label for="bookingClinic">Clinic</label>
+                    <select class="pro-select" name="cl" id="bookingClinic" (change)="getScheduleForDay()" [(ngModel)]="bookingappointment.AppointmentClinicId" required>
+                        <option value="null">Select clinic</option>
+                        <option *ngFor="let cl of clinics" value="{{cl.AssociateClinicId}}">{{cl.AssociateClinicName}}</option>
+                    </select>
                 </div>
-                <span *ngIf="isSuccessMessage" style="color : green;display:inline-block ">{{message}}</span>
-                <span *ngIf="isErrorMessage" style="color : red; display:inline-block">{{message}}</span>
+
+                <div class="form-field">
+                    <label>Appointment date</label>
+                    <my-date-picker name="mybookdate" (dateChanged)="onDateBookingChanged($event)" [options]="dtOptions" [(ngModel)]="rescheduleDate"></my-date-picker>
+                </div>
+
+                <div class="form-field">
+                    <label for="bookingSlot">Time slot</label>
+                    <select class="pro-select" name="slot" id="bookingSlot" [(ngModel)]="bookingappointment.AppointmentSlotId" required>
+                        <option value="null">Select time slot</option>
+                        <option *ngFor="let cl of schedules" value="{{cl.AppointmentSlotId}}">{{cl.AppointmentTime}}</option>
+                    </select>
+                </div>
+
+                <div class="form-field patient-field" (click)="setDefault($event)">
+                    <label for="patientName">Patient</label>
+                    <input id="patientName" class="pro-input" autocomplete="off" placeholder="Search patient name" name="patientName" type="text"
+                        [(ngModel)]="patientName" (keyup)="searchClient(patientName)" (mouseup)="searchClient(patientName)" />
+                    <div id="search-result" class="patient-search-result" [ngClass]="flag ? 'search-result-open' : 'search-result-close'">
+                        <ul>
+                            <li><a (click)="onselectClient(null)">+ Add new patient</a></li>
+                            <li *ngFor="let cl of patientList">
+                                <a (click)="onselectClient(cl)">{{cl.PatientFirstName}} {{cl.PatientLastName}} · {{cl.Patient_PIN}} · {{cl.PatientPrimaryMobNo}}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Contact number</label>
+                    <input id="phone" type="text" placeholder="Patient contact number" class="pro-input" name="phone"
+                        [(ngModel)]="bookingappointment.AppointmentPatientContactNo" />
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Email address</label>
+                    <input id="email" type="text" placeholder="Patient email" class="pro-input" name="email"
+                        [(ngModel)]="bookingappointment.AppointmentPatientMail" />
+                </div>
+
+                <div class="form-field">
+                    <label for="service">Service</label>
+                    <select class="pro-select" name="srv" id="service" [(ngModel)]="bookingappointment.AppointmentServiceId" required>
+                        <option value="null">Select service</option>
+                        <option *ngFor="let cl of services" value="{{cl.ServiceId}}">{{cl.ServiceName}}</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button" [disabled]="reschedulrloading">Save appointment</button>
+                    <button type="button" class="secondary-button" (click)="clear(); isBooking=false; isNew=false">Cancel</button>
+                </div>
+
+                <p class="form-message success-message" *ngIf="isSuccessMessage">{{message}}</p>
+                <p class="form-message error-message" *ngIf="isErrorMessage">{{message}}</p>
             </form>
-            </div>
-        </div>
-
-         
+        </aside>
     </div>
 </div>

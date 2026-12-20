@@ -14,15 +14,15 @@ export class ViewPatientComponent implements OnInit {
   loading : boolean = false;
   listLoading : boolean = false;
   search : Search = new Search('');
-  Patients : Patient[];
+  Patients : Patient[] = [];
   message : string = "";
-  showEditPatient : boolean;
+  showEditPatient : boolean = false;
   searchAlphabets : string[];
-  PatientsList : Patient[];
+  PatientsList : Patient[] = [];
   filterText : string;
-  medicalHistoryData : MedicalHistory[];
-  selectedObject : Patient;
-  user:any
+  medicalHistoryData : MedicalHistory[] = [];
+  selectedObject : Patient | null = null;
+  user: any = null;
   constructor(private _sharedService: SharedService, private _usrService : PatientService, private _mhService : MedicalHistoryService) {
      this.filterText = 'All'; 
      this.searchAlphabets = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z']
@@ -39,16 +39,16 @@ export class ViewPatientComponent implements OnInit {
             }  
         });
   }
-  editPatient(patientData) : void {
+  editPatient(patientData: Patient) : void {
       debugger;
       var historyData = this.medicalHistoryData ;
       this._sharedService.overlay( {'module' :'PATIENT', 'type' : 'Edit','isShow' : true,'data' : patientData, 'secondData' : historyData});
   }
-  showMedicalHistory(patientData) : void {
+  showMedicalHistory(patientData: Patient) : void {
      var historyData = this.medicalHistoryData ;
     this._sharedService.overlay( {'module' :'PATIENT','type' : 'History','isShow' : true,'data' : patientData, 'secondData' : historyData});
   }
-  deletePatient(patientData) : void {
+  deletePatient(patientData: Patient) : void {
     this.selectedObject = patientData;
     this._sharedService.emitDialog(true,"Delete",ActionMessage.DELETE.toString(),true,DialogAction.DELETE.toString(), 'PATIENTVIEW', patientData  );   
   }
@@ -143,7 +143,7 @@ getMedicalHistory() : void {
    );
 }
 ngOnInit() {
-  this.user = JSON.parse(sessionStorage.getItem("User"));
+  this.user = JSON.parse(sessionStorage.getItem("User") || '{}');
  // if(sessionStorage.getItem("data") == undefined) {
     this.getPatients();
   //} else {
@@ -161,5 +161,19 @@ ngOnInit() {
   }
   bookAppointment(patient : Patient) {
     this._sharedService.overlay( {'module' :'USER','type' : 'Appointment','isShow' : true,'data' : null, 'secondData' : patient});
+  }
+  get recordedGenderCount(): number {
+    if (!this.Patients) return 0;
+    return this.Patients.filter((patient: any) => !!patient.PatientGender).length;
+  }
+
+  get missingGenderCount(): number {
+    if (!this.Patients) return 0;
+    return this.Patients.filter((patient: any) => !patient.PatientGender).length;
+  }
+
+  get contactAvailableCount(): number {
+    if (!this.Patients) return 0;
+    return this.Patients.filter((patient: any) => !!patient.PatientPrimaryMobNo).length;
   }
 }

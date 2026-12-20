@@ -1,56 +1,99 @@
-<div class="container-fluid">
-        <div class="block-header">
-            <h2 style="width : 75%;display : inline-block">All Doctors/Users</h2>
-             
-            <div class="text-center" style="width : 20%;display : inline-block">
-                                <app-loader-data [loading]="loading"></app-loader-data>     
-                        </div>
+<div class="doctor-directory-page">
+    <header class="doctor-directory-header">
+        <div>
+            <p class="page-eyebrow">Doctor management</p>
+            <h1>Doctors &amp; Staff</h1>
+            <p>Manage clinical profiles, schedules, appointments and account access.</p>
         </div>
-        <div class="row clearfix" style="min-height : 500px">
-               
-            <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12" *ngFor="let usr of Users;">
-                <div class="card card_doc">
-                    <div class="body">
-                        <div class="member-card verified">
-                            <ul class="header-dropdown">
-                              <li class="dropdown"> <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true"><i class="zmdi zmdi-more-vert"></i></a>
-                                <ul class="dropdown-menu pull-right">
-                                  <li><a [routerLink] = "['../../user/userupdate',usr.UserId]" class=" waves-effect waves-block">Edit</a></li>
-                                  <li *ngIf="user !== null && user.UserRoleId <2"><a (click) = "deleteUser(usr)" class=" waves-effect waves-block" style="cursor:pointer">Delete</a></li>
-                                  <li><a [routerLink] = "['../../appointment/addschedule', usr.UserId]" class=" waves-effect waves-block">Add Schedule</a></li>
-                                  <li style="display:none"><a  class=" waves-effect waves-block" (click) = "bookAppointment(usr)">Book Appointment</a></li>
-                                  <li><a  [routerLink] = "['../../appointment/viewappointment', usr.UserId]">View Appointment</a></li>
-                                  <li><a [routerLink] = "['../../user/userdetail', usr.UserId]" class=" waves-effect waves-block">Profile</a></li>
-                                </ul>
-                              </li>
-                            </ul>
-                            <div class="thumb-xl member-thumb">
-                                <img style="width:130px; height:130px" src="{{usr.ImagePath=='' ? usr.Gender=='F' ?'assets/images/female.gif' :'assets/images/male.gif' : usr.ImagePath}}" class="img-circle" alt="profile-image">
-                                <i class="zmdi zmdi-info" title="verified user"></i>
-                            </div>
 
-                            <div class="">
-                                <h4 class="m-b-5"><span   [ngStyle]="{'background-color':usr.ColorCode}">&nbsp;&nbsp;</span> &nbsp;{{usr.Type}} {{usr.FirstName}}</h4>
-                                <p  class="text-muted" style="display:none">{{usr.UserName}}</p>
-                                <p class="text-muted">{{usr.SpecializationText}}<span> <a href="#" class="text-pink" style="display:none">websitename.com</a> </span></p>
-                            </div>
+        <div class="header-actions">
+            <a [routerLink]="['../../user/createuser']" class="primary-link">
+                <i class="zmdi zmdi-plus"></i> Add doctor
+            </a>
+        </div>
+    </header>
 
-                            <p class="text-muted">{{usr.UserAddress}}</p>                           
-                            <a [routerLink] = "['../../user/userdetail',usr.UserId]"  class="btn btn-raised btn-sm">View Profile</a>
-                            <ul class="social-links list-inline m-t-10" style="display:none">
-                                <li><a title="facebook" href="#"><i class="zmdi zmdi-facebook"></i></a></li>
-                                <li><a title="twitter" href="#" ><i class="zmdi zmdi-twitter"></i></a></li>
-                                <li><a title="instagram" href="3" ><i class="zmdi zmdi-instagram"></i></a></li>
-                            </ul>
-                        </div>
+    <nav class="quick-navigation" aria-label="Doctor management links">
+        <a [routerLink]="['../../user/viewuser']" class="active"><i class="zmdi zmdi-accounts"></i><span>All doctors</span></a>
+        <a [routerLink]="['../../user/createuser']"><i class="zmdi zmdi-account-add"></i><span>Add doctor</span></a>
+        <a [routerLink]="['../../appointment/addschedule']"><i class="zmdi zmdi-calendar-note"></i><span>Manage schedules</span></a>
+        <a [routerLink]="['../../appointment/viewappointment']"><i class="zmdi zmdi-calendar-check"></i><span>Appointments</span></a>
+        <a [routerLink]="['../../patient/viewpatient']"><i class="zmdi zmdi-male-female"></i><span>Patients</span></a>
+    </nav>
+
+    <section class="directory-summary" *ngIf="Users">
+        <article>
+            <span class="summary-icon"><i class="zmdi zmdi-accounts"></i></span>
+            <div><small>Total staff</small><strong>{{Users.length}}</strong></div>
+        </article>
+        <article>
+            <span class="summary-icon"><i class="zmdi zmdi-hospital-alt"></i></span>
+            <div><small>Specializations</small><strong>{{specializationCount}}</strong></div>
+        </article>
+        <article>
+            <span class="summary-icon"><i class="zmdi zmdi-calendar-check"></i></span>
+            <div><small>Quick actions</small><strong>4</strong></div>
+        </article>
+    </section>
+
+    <section class="doctor-directory-grid">
+        <article class="doctor-card" *ngFor="let usr of Users">
+            <div class="doctor-card-cover" [style.background]="usr.ColorCode || '#087f77'"></div>
+            <div class="doctor-card-body">
+                <div class="doctor-card-menu">
+                    <div class="dropdown">
+                        <button type="button" class="menu-button dropdown-toggle" data-toggle="dropdown">
+                            <i class="zmdi zmdi-more-vert"></i>
+                        </button>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a [routerLink]="['../../user/userupdate', usr.UserId]"><i class="zmdi zmdi-edit"></i> Edit profile</a></li>
+                            <li *ngIf="user !== null && user.UserRoleId < 2"><a (click)="deleteUser(usr)"><i class="zmdi zmdi-delete"></i> Delete doctor</a></li>
+                            <li><a [routerLink]="['../../appointment/addschedule', usr.UserId]"><i class="zmdi zmdi-calendar-note"></i> Manage schedule</a></li>
+                            <li><a [routerLink]="['../../appointment/viewappointment', usr.UserId]"><i class="zmdi zmdi-calendar-check"></i> View appointments</a></li>
+                        </ul>
                     </div>
                 </div>
-            </div>    
-                         
-        </div>
-        <div class="row clearfix">
-            <div class="col-xs-12 text-center">
-                <a [routerLink] = "['../../user/createuser']" class="btn btn-raised g-bg-cyan">Add Doctor</a>
+
+                <div class="doctor-avatar-wrap">
+                    <img [src]="usr.ImagePath ? usr.ImagePath : (usr.Gender == 'F' ? 'assets/images/female.gif' : 'assets/images/male.gif')"
+                        alt="{{usr.Type}} {{usr.FirstName}}">
+                    <span class="verified-mark"><i class="zmdi zmdi-check"></i></span>
+                </div>
+
+                <div class="doctor-card-title">
+                    <p>Medical professional</p>
+                    <h2>{{usr.Type}} {{usr.FirstName}} {{usr.LastName}}</h2>
+                    <span>{{usr.SpecializationText || 'General practice'}}</span>
+                </div>
+
+                <div class="doctor-card-details">
+                    <div><i class="zmdi zmdi-account"></i><small>Username</small><strong>{{usr.UserName || 'Not available'}}</strong></div>
+                    <div><i class="zmdi zmdi-pin"></i><small>Address</small><strong>{{usr.UserAddress || 'Not provided'}}</strong></div>
+                </div>
+
+                <div class="doctor-card-actions">
+                    <a [routerLink]="['../../user/userdetail', usr.UserId]" class="profile-link">
+                        View profile
+                    </a>
+                    <a [routerLink]="['../../appointment/addschedule', usr.UserId]" class="schedule-link">
+                        <i class="zmdi zmdi-calendar-note"></i> Schedule
+                    </a>
+                </div>
             </div>
+        </article>
+
+        <div class="empty-doctors" *ngIf="Users && Users.length === 0">
+            <i class="zmdi zmdi-accounts"></i>
+            <h2>No doctors available</h2>
+            <p>Add a doctor to begin managing schedules and appointments.</p>
+            <a [routerLink]="['../../user/createuser']">Add doctor</a>
         </div>
+    </section>
+
+    <div class="directory-footer">
+        <a [routerLink]="['../../user/createuser']" class="footer-add-link">
+            <i class="zmdi zmdi-plus"></i> Add another doctor
+        </a>
+        <app-loader-data [loading]="loading"></app-loader-data>
     </div>
+</div>

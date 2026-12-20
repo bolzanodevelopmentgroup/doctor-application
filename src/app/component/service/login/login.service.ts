@@ -1,9 +1,7 @@
 import { Injectable, Inject } from '@angular/core';
 import { Login } from '../../interface/login/login';
 import { User } from '../../model/user-login';
-import { Http, Response, Headers, RequestOptions } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/map';
 import { HttpClientService } from '../../../shared/service/http/http-client.service';
 import { IHeader } from '../../../shared/interface/iheader';
 import { HttpObject } from '../../../shared/enum/http-object.enum';
